@@ -74,9 +74,9 @@ Any of the components of a tuple can be negated (using the `!` operator in the s
 
 *Note the syntax is just a placeholder, to be refined later after the semantics stabilize*.
 
-`* write /sbin/*` (any process writes to a file in `/sbin/`)
-`httpd listen tcp:*:!80:*:0` (process 'httpd' listens on any port other than 80)
-`* execve *` (any process executes a program)
+- `* write /sbin/*` (any process writes to a file in `/sbin/`)
+- `httpd listen tcp:*:!80:*:0` (process 'httpd' listens on any port other than 80)
+- `* execve *` (any process executes a program)
 
 
 
