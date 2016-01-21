@@ -31,6 +31,46 @@ Examples:
 System calls: `setuid()`, `setguid()`, `clone()`, `execve()`, `fork()`...
 
 
+## Event and rule definition strawman
+
+### Digwatch events
+An event consists of the triple: `(process, syscall, object)`
+
+where `process` is the calling process' name, `syscall` identifies the system call, and `object` is either a file/path, a network tuple, or null depending on the syscall type. The above examples effectively are already written in this format.
+
+Note that this model can be extended. For example `process` could be extended to include certain process attributes, such as the "interactive" bit, or a lineage of parent processes. But for now let's keep things simple and try to include the bare minimum.
+
+Note that each event is just a (slightly) higher-level representation of two corresponding enter/exit events in sysdig. Note also that there is a 1-1 correspondence between digwatch events and sysdig enter-exit pairs. 
+
+
+### Rules
+A rule is a triple of predicates, one per event component. In other words, a rule is composed of:
+- a process predicate
+- a syscall predicate
+- an object predicate, which itself is either a path predicate or a network tuple predicate
+
+#### Process predicates
+
+A process predicate is a string such as "httpd", "apache", or the all-matching "*". 
+
+(As noted above, if/when we extend events to include additional process data such as parent lineage or interactive bit, the process predicates would be similarly extended).
+
+#### Syscall predicates
+
+System call predicates are just identifiers corresponding to the system calls.
+
+#### Path predicates
+
+A Path predicate is a file/directory path using standard "glob" syntax and semantics.
+
+#### Network tuple predicates
+
+A network tuple is a 5-tuple with protocol, source addr, source port, and dest addr, and dest port.   
+
+
+
+
+
 
 
 
