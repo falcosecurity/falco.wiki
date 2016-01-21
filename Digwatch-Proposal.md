@@ -67,7 +67,7 @@ A network tuple is a 5-tuple with protocol, source addr, source port, and dest a
 #### Negation
 Any of the components of a tuple can be negated (using the `!` operator in the strawman syntax below).
 
-#### Example predicates:
+#### Example rules:
 
 *Note the syntax is just a placeholder, to be refined later after the semantics stabilize*.
 
@@ -77,6 +77,31 @@ Any of the components of a tuple can be negated (using the `!` operator in the s
 
 
 ### Actions
-Each predicate is associated with an action. The possible actions are `NOTIFY`, `PASS`, and `NOTIFY_ACCEPT`. 
+Each rule is associated with an action. The possible actions are `NOTIFY`, `PASS`, and `NOTIFY_ACCEPT`. 
+
+
+## Ruleset
+
+A digwatch agent is configured with a ruleset, which is an ordered list of rules. For each event coming out of the sysdig event stream, the list of rules is evaluated against the event, one rule at a time, until a match is found. If the match has a `PASS` action, the event is dropped. If the match has a `NOTIFY` or `NOTIFY_ACCEPT` action, the event is "forwarded on" (which probably just means write the event to standard out or to a file, possibly with some additional contextual information). Events that are are emitted by digwatch are intended to be raised as alerts to the user. 
+
+
+As described so far, the system should work well for general, static rule sets encoding things like "anything writing to places like /bin and /usr/bin is suspicious". However, this does not seem sufficient. Specifically, there are all sorts of suspicious behaviors that are not universal and thus cannot be hardcoded into every digwatch agent. 
+
+For example, for some hosts/containers, any outbound connection whatsoever is a likely incident, while for others, outbound connections to a specific group of hosts are ok. Similarly for files - some hosts/containers might never do _any_ writes, while others might write to a given set of files/directories. And so on and so on - these are all application, container, and configuration-specific behaviors that cannot be codified ahead of time for all agents. 
+
+So what are the options?
+- Tell the user to write up the rules for their situation
+- Only deal with "universal" rules (e.g. don't write to /bin) provide a minor security feature
+
+Either one might work as a _very_ modest security feature, but they're both pretty weak. 
+
+Enter adaptive rules.
+
+
+
+
+
+
+
 
 
