@@ -10,7 +10,7 @@ Anomalies and their associated information are output by `digwatch` and can for 
 Examples: 
 - process `perl` called `mkdir` on path `/usr/sbin/.shm`. 
 
-System calls: `mkdir()`, `read()`, `write()`, `link()`, `rename()`, `symlink()`, `chmod()` (not currently decoded).
+System calls: `mkdir()`, `read()`, `write()`, `rename()`, `chmod()` (not currently decoded).
 
 ### Network access
 Examples: 
@@ -42,8 +42,8 @@ Note that each event is just a (slightly) higher-level representation of two cor
 
 ### Rules
 A rule is a triple of predicates, one per event component. In other words, a rule is composed of:
-- a process predicate
-- a syscall predicate
+- a process name
+- an action 
 - an object predicate, which itself is either a path predicate or a network tuple predicate
 
 #### Process predicates
@@ -52,9 +52,21 @@ A process predicate is a string such as "httpd", "apache", or the all-matching "
 
 (As noted above, if/when we extend events to include additional process data such as parent lineage or interactive bit, the process predicates would be similarly extended).
 
-#### Syscall predicates
+#### Action predicates
+Actions represent semantic actions that a security user cares about. 
+An action predicate can be one of:
 
-System call predicates are just identifiers corresponding to the system calls.
+*File*
+- `read` (corresponds to `syscall.type == 'read' and (fd.type=='file' or fd.type == 'directory')`)
+- `write` (corresponds to `(syscall.type == 'write' or syscall.type == 'chmod' or syscall.type == 'mkdir') and (fd.type=='file' or fd.type == 'directory')`)
+
+*Network*
+- `inbound` (corresponds to `syscall.type == 'listen' or syscall.type == 'accept' or (syscall.type == 'read' and (fd.type == 'ipv4' or fd.type=='ipv6'))`) (need to add `recv` and `recvfrom`)
+- `outbound`: (corresponds to `(syscall.type == 'send' or syscall.type == 'sendto' or syscall.type = 'sendmsg') and (fd.type == 'ipv4' or fd.type=='ipv6'))`)
+
+*Process*
+tbd
+
 
 #### Path predicates
 
@@ -127,7 +139,6 @@ It seems likely that at the least, we will want to expose to the user a severity
 Just like for performance, host level security monitoring would be really nicely complemented by application-layer monitoring. 
 
 For example, let's say we get an alert because a user ran the Mongo shell on a host where that does not normally occur. And shortly after that, we see that an outbound network connection was made to a remote host. At this point, we should be really worried that some data exfiltration has taken place. Yet, if the attacker is any good, they have probably deleted the relevant database logs, so we can't go and check those to see what (if any) commands were run. This limitation would probably be present in most standard HIDS products. But with sysdig, we have all this information already. For example, in this scenario we can easily let the user navigate to the list of mongo queries that were run in the timeframe of the alerts.
-
 
 
 
