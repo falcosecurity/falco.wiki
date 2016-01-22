@@ -126,7 +126,7 @@ It seems likely that at the least, we will want to expose to the user a severity
 
 Just like for performance, host level security monitoring would be really nicely complemented by application-layer monitoring. 
 
-For example, let's say we get an alert because a user ran the Mongo shell on a host where that does not normally occur. And shortly after that, we see that an outbound network connection was made to a remote host. At this point, we should be really worried that some data exfiltration has taken place. Yet, if the attacker is any good, they have probably deleted the relevant database logs, so we can't go and check those to see what (if any) commands were run. This limitation would probably be present in most standard HIDS products. But with sysdig, we have all this information already. 
+For example, let's say we get an alert because a user ran the Mongo shell on a host where that does not normally occur. And shortly after that, we see that an outbound network connection was made to a remote host. At this point, we should be really worried that some data exfiltration has taken place. Yet, if the attacker is any good, they have probably deleted the relevant database logs, so we can't go and check those to see what (if any) commands were run. This limitation would probably be present in most standard HIDS products. But with sysdig, we have all this information already. For example, in this scenario we can easily let the user navigate to the list of mongo queries that were run in the timeframe of the alerts.
 
 
 
