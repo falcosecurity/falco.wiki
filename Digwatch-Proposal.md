@@ -87,19 +87,45 @@ So what are the options?
 - Tell the user to write up the rules for their situation
 - Only deal with "universal" rules (e.g. don't write to /bin) that can be expected to correspond to security incidents in a vast majority of settings
 
-These seem ok, and indeed are required by some existing products (e.g. the file integrity monitoring feature of AlienVault's HIDS product requires the configuration of files that should be monitored vs ignored). 
+These seem ok, and indeed are required by many existing products (two that I ran into are ThreatStack and the file integrity monitoring feature of AlienVault's HIDS). 
 
-My thinking is that we could take this approach and get a workable (not stellar) security feature if _we focus on file integrity monitoring and put aside network activity_. The reason is that asking a user to configure file rules (and/or coming up with workable defaults) seems tractable, while doing that for general network activity is much more work.
+My thinking is that we could take this approach and get a decent (not stellar) security feature if _we focus on file integrity monitoring and put aside network activity_. The reason is that asking a user to configure file rules (and/or coming up with workable defaults) seems tractable, while doing that for general network activity is much more work.
 
-But it would of course be much better if we could cover both host and network activity _and_ not impose a complex configuration on the user. Enter adaptive rules
+But it would of course be much better if we could cover both host and network activity _and_ not impose a complex configuration on the user. Enter adaptive rules!
 
 
 ## Learning rulesets
 
-What happens when a match is found? This depends on the _action_ that is associated with a rule. Each rule has an associated action, which can `NOTIFY`, `PASS`, and `NOTIFY_ACCEPT`. 
+Up to now, we've assumed a static set of rules that flags anomalous actions. Now let's extend this a little to have an adaptive system that _learns_ from activity and doesn't repeat the same alerts again and again. 
+
+Previously, when an event matched any rule, it was passed on for alerting, and when an event didn't match a rule, it was dropped. In other words, we had an implicit `NOTIFY_ALWAYS` action attached to every rule, and an implicit catch-all rule with a `DROP` action at the bottom of our set of rules. 
+
+Now let's add a `NOTIFY_ONCE` action type that means "pass on the event for alerting, but only the first time the event is seen". The way this can be implemented is by having the system *automatically insert* a new rule (of type `DROP`) into the rule table. It should be inserted above the rule that has just matched the event.
+
+The other associated change is that the catch-all last rule should be changed from `DROP` to `NOTIFY_ONCE`.
+
+# Product approaches
+
+All the above is focused on the underlying agent. This approach is simple and supports a variety of different extensions, user-facing designs and workflows. Here are some examples and ideas.
 
 
-If the match has a `PASS` action, the event is dropped. If the match has a `NOTIFY` or `NOTIFY_ACCEPT` action, 
+
+## Learning phase and one-time alerts
+
+The point of one-time alerts is to give the user the opportunity to see new behaviors the first time they happen, and validate that they are ok. Of course, the more such alerts, the more likely users are to ignore them. 
+
+So one possibility is to have a "learning phase" where one-time alerts are not flagged to the user. The idea is that the system automatically learns "typical" behaviors during this learning phase, so that when it switches out of learning phase, only truly "new" behaviors lead to one-time alerts. Of course, for this to work, one key assumption is that the system is not compromised during this learning phase.
+
+
+## Alert severity
+
+It seems likely that at the least, we will want to expose to the user a severity level based on whether an alert is a "one-time" alert (e.g. that originated from a `NOTIFY_ONCE` rule) or a `NOTIFY_ALWAYS` alert.
+
+
+
+
+
+
 
 
 
