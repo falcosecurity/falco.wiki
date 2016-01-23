@@ -34,15 +34,15 @@ A process predicate is a string such as "httpd", "apache", or the all-matching "
 Actions represent semantic actions that a security user cares about. 
 An action predicate can be one of:
 
-*File*
+#### File
 - `read` (corresponds to `syscall.type == 'read' and (fd.type=='file' or fd.type == 'directory')`)
 - `write` (corresponds to `(syscall.type == 'write' or syscall.type == 'chmod' or syscall.type == 'mkdir') and (fd.type=='file' or fd.type == 'directory')`)
 
-*Network*
+#### Network
 - `inbound` (corresponds to `syscall.type == 'listen' or syscall.type == 'accept' or (syscall.type == 'read' and (fd.type == 'ipv4' or fd.type=='ipv6'))`) (need to add `recv` and `recvfrom`)
 - `outbound`: (corresponds to `(syscall.type == 'send' or syscall.type == 'connect' or syscall.type == 'sendto' or syscall.type = 'sendmsg') and (fd.type == 'ipv4' or fd.type=='ipv6'))`)
 
-*Process*
+#### Process
 - `clone`
 - `exec`
 - `chuid`
