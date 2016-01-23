@@ -37,7 +37,7 @@ An action predicate can be one of:
 ##### File
 
 - `read` (corresponds to `syscall.type == 'open' or (syscall.type == 'read' and (fd.type=='file' or fd.type == 'directory'))`)
-- `write` (corresponds to `(syscall.type == 'write' and (fd.type=='file' or fd.type == 'directory')) or syscall.type == 'mkdir' or syscall.type = 'creat' or syscall.type = 'chmod'`)
+- `write` (corresponds to `(syscall.type == 'write' and (fd.type=='file' or fd.type == 'directory')) or syscall.type == 'mkdir' or syscall.type = 'creat' or syscall.type = 'chmod' or syscall.type = 'unlink' or syscall.type = 'rename'`)
 
 ##### Network
 - `inbound` (corresponds to `syscall.type == 'listen' or syscall.type == 'accept' or (syscall.type == 'read' and (fd.type == 'ipv4' or fd.type=='ipv6'))`) (need to add `recv` and `recvfrom`)
