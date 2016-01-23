@@ -43,10 +43,10 @@ An action predicate can be one of:
 - `outbound`: (corresponds to `(syscall.type == 'send' or syscall.type == 'connect' or syscall.type == 'sendto' or syscall.type = 'sendmsg') and (fd.type == 'ipv4' or fd.type=='ipv6'))`)
 
 ##### Process
-- `clone`
-- `exec`
-- `chuid`
-- `insmod`
+- `clone` (corresponds to `xxx fill in`)
+- `exec` (corresponds to `xxx fill in`)
+- `chuid` (corresponds to `xxx fill in`)
+- `insmod` (corresponds to `xxx fill in`)
 
 
 #### Path predicates
