@@ -4,28 +4,6 @@ This page outlines a first proposed design for _digwatch_. Digwatch is a server 
 
 Anomalies and their associated information are output by `digwatch` and can for example be sent to a back-end, or to a local process that emails them in a human-readable way.
 
-## Data of interest
-
-### File access
-Examples: 
-- process `perl` called `mkdir` on path `/usr/sbin/.shm`. 
-
-System calls: `mkdir()`, `read()`, `write()`, `rename()`, `chmod()` (not currently decoded).
-
-### Network access
-Examples: 
-- process `wget` connected to host `a.b.c.d` on port 80.
-- process `foo` started listening on port `xyz`.
-- process `bar` sent a packet to host `f.g.h.i` on udp port 3500.
-System calls: `listen()`, `connect()`, `sendto()`, `socket()`
-
-
-### Process actions
-Examples: 
-- process `perl` executed program `/sbin/iptables`
-- process `httpd` changed uid to `root`
-
-System calls: `setuid()`, `setguid()`, `clone()`, `execve()`, `fork()`...
 
 
 ## Event and rule definition strawman
@@ -62,10 +40,13 @@ An action predicate can be one of:
 
 *Network*
 - `inbound` (corresponds to `syscall.type == 'listen' or syscall.type == 'accept' or (syscall.type == 'read' and (fd.type == 'ipv4' or fd.type=='ipv6'))`) (need to add `recv` and `recvfrom`)
-- `outbound`: (corresponds to `(syscall.type == 'send' or syscall.type == 'sendto' or syscall.type = 'sendmsg') and (fd.type == 'ipv4' or fd.type=='ipv6'))`)
+- `outbound`: (corresponds to `(syscall.type == 'send' or syscall.type == 'connect' or syscall.type == 'sendto' or syscall.type = 'sendmsg') and (fd.type == 'ipv4' or fd.type=='ipv6'))`)
 
 *Process*
-tbd
+- `clone`
+- `exec`
+- `chuid`
+- `insmod`
 
 
 #### Path predicates
@@ -83,9 +64,13 @@ Any of the components of a tuple can be negated (using the `!` operator in the s
 
 *Note the syntax is just a placeholder, to be refined later after the semantics stabilize*.
 
+
 - `* write /sbin/*` (any process writes to a file in `/sbin/`)
 - `httpd inbound tcp:*:!80:*:*` (inbound communication to process 'httpd' on any port other than 80)
-- `* execve *` (any process executes a program)
+- `* exec *` (any process executes a program)
+- `* insmod *` (any process inserts a module)
+- `* mount *` (any process mounts a module)
+
 
 ## Ruleset
 
@@ -139,7 +124,6 @@ It seems likely that at the least, we will want to expose to the user a severity
 Just like for performance, host level security monitoring would be really nicely complemented by application-layer monitoring. 
 
 For example, let's say we get an alert because a user ran the Mongo shell on a host where that does not normally occur. And shortly after that, we see that an outbound network connection was made to a remote host. At this point, we should be really worried that some data exfiltration has taken place. Yet, if the attacker is any good, they have probably deleted the relevant database logs, so we can't go and check those to see what (if any) commands were run. This limitation would probably be present in most standard HIDS products. But with sysdig, we have all this information already. For example, in this scenario we can easily let the user navigate to the list of mongo queries that were run in the timeframe of the alerts.
-
 
 
 
