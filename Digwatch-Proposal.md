@@ -31,7 +31,7 @@ A process predicate is a string such as "httpd", "apache", or the all-matching "
 (As noted above, if/when we extend events to include additional process data such as parent lineage or interactive bit, the process predicates would be similarly extended).
 
 #### Action predicates
-Actions represent semantic actions that a security user cares about. The list of possible actions and their corresponding sysdig events is below. Note that this list, while not exhaustive, does not intend to cover every possible system call that might be part of a security incident. These can be added later on (candidates include `ptrace`, `kill`, but for now the rationale is to catch the obvious manifestations of intrusions (files written, data exfiltrated), rather than all the breadcrumbs that happen along the way. 
+Actions represent semantic actions that a security user cares about. The list of possible actions and their corresponding sysdig events is below. Note that this list, while not exhaustive, does not intend to cover every possible system call that might be part of a security incident. These can be added later on (candidates include `ptrace`, `kill`, but for now the rationale is to catch the _conclusions_ of intrusions (files written, data exfiltrated), rather than all the intermediate steps that happen along the way. 
 
 ##### File
 
