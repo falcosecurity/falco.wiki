@@ -48,12 +48,12 @@ Actions represent semantic actions that a security user cares about. The list of
 - `chuid` (corresponds to `xxx fill in`)
 - `insmod` (corresponds to `xxx fill in`)
 
-
-#### Path predicates
+#### Object predicates
+##### Path predicates
 
 A Path predicate is a file/directory path using standard "glob" syntax and semantics.
 
-#### Network tuple predicates
+##### Network tuple predicates
 
 A network tuple is a 5-tuple with protocol, source addr, source port, and dest addr, and dest port. Any of the members can be wildcarded.
 
