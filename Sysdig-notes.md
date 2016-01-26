@@ -62,4 +62,50 @@ main()
 }
 ```
 
+### Writing to the filesystem
+
+From some quick c experimentation:
+- It is possible to create a file with `O_RDONLY | O_CREAT` but it is not possible to then write to it.
+- It is possible to open a file with `O_RDONLY | O_APPEND` but it is not possible to write to it.
+
+
+```
+#include <stdio.h>
+#include <sys/types.h>
+#include <sys/stat.h>
+#include <fcntl.h>
+#include <string.h>
+#include <errno.h>
+
+int main(int argc, char *argv[])
+{
+  int fd;
+
+  if(2 != argc) {
+    printf("\n Usage :  \n");
+    return 1;
+  }
+
+  errno = 0;
+  fd = open(argv[1],O_RDONLY | O_CREAT);
+
+  if(-1 == fd) {
+    printf("\n open() failed with error [%s]\n",strerror(errno));
+    return 1;
+  } else {
+    printf("\n open() Successful\n");
+  }
+
+  const char *hello = "Hello";
+  int ret = write(fd, hello, sizeof(hello));
+  if(-1 == ret) {
+    printf("\n write() failed with error [%s]\n",strerror(errno));
+    return 1;
+  } else {
+    printf("\n write() Successful\n");
+  }
+  return 0;
+}
+```
+
 
