@@ -24,6 +24,31 @@ Also, based on [this](https://threatstack.zendesk.com/hc/en-us/articles/20063580
 
 
 
+## Twistlock
+
+Hangout on air, Chenxi Wang (Twistlock, https://www.linkedin.com/in/chenxi-wang-5588874) and Kit Merker (Google PM for Kubernetes).
+
+Pitch: containers were originally developed for resource isolation, not security isolation. We at Twistlock think that with the right tools, containers can actually make your system *more* secure.
+
+Challenges today: 
+- Lack of checking process for vulns when building container images. 
+- Lack of visibility and control in runtime
+- Ops often left out of the look because they can't look inside them. Can't run agents inside them, can't run logging scripts in them.
+
+Twistlock addresses security for the entire container lifecycle: vulnerability management (look at images statically, production containers, scan for vulns), role-based access control layer for docker and k8s, and "smart runtime defense" 
+
+This talk focused on the first piece (vuln management). 
+### Vulnerability management and image scanning
+
+It integrates with a registry: download images form registry, decompose image into its layers, scan each layer from base linux distro to app framework to custom code. Results presented in a dashboard and can be sent out via http. 
+
+We use real-time vuln feeds to drive our service.
+
+### Runtime defense 
+
+Twistlock runs as a privileged container on each host. "Were able to observer execution of containers and detect anomalies, block certain things, kill anomalous containers". Didn't go into any more detail.
+
+
 
 
 
