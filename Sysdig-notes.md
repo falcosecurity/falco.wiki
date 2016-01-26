@@ -20,5 +20,46 @@ $ sudo sysdig 'proc.name=nc and fd.l4proto=udp'
 1629 00:09:09.389029898 0 nc (12310) < shutdown res=0 
 ```
 
+#### `sendto`
+
+```
+00:23 vagrant@vagrant-ubuntu-trusty-64:~
+$ sudo sysdig 'syscall.type = sendto'
+684 00:23:20.935487226 0 a.out (12527) > sendto fd=3(<4>) size=16 tuple=0.0.0.0:12345->0.0.0.0:12345 
+685 00:23:20.935518814 0 a.out (12527) < sendto res=16 data=..09.....9...... 
+```
+
+```
+00:22 vagrant@vagrant-ubuntu-trusty-64:~
+$ sudo sysdig 'fd.l4proto=udp'
+1104 00:23:09.296146765 0 a.out (12524) < sendto res=16 data=..09............ 
+```
+
+
+
+```
+#include <sys/types.h>
+#include <sys/socket.h>
+#include <arpa/inet.h>
+
+main()
+{
+
+  int sd;
+  struct sockaddr_in server;
+  char buf[512];
+  int rc;
+
+  server.sin_family = AF_INET;
+  server.sin_addr.s_addr = htonl(INADDR_ANY);
+  server.sin_port = htons(12345);
+
+  sd = socket (AF_INET,SOCK_DGRAM,0);
+
+  bind ( sd, (struct sockaddr *) &server, sizeof(server));
+
+  sendto(sd, &server, sizeof(server), 0, (struct sockaddr *)&server, sizeof(server));
+}
+```
 
 
