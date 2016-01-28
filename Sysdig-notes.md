@@ -1,5 +1,10 @@
 ## Notes on sysdig 
 
+### Missing/undecoded syscalls
+
+- `fchmodat` needs to be decoded (from a quick experimentation, this is the one used by e.g. `/bin/chmod` on a recent linux system).
+
+
 ### Outbound UDP traffic support
 UDP can be sent either via `sendto` or via `send`
 
