@@ -59,7 +59,7 @@ evt.type=write and fd.typechar=f and (fd.dir contains /sbin or fd.dir contains /
 
 Note that the use of textual representation is for legibility; the implementation will likely manipulate ASTs instead.
 
-## Conversion to disjunctive normal form
+### 2. Conversion to disjunctive normal form
 
 The set of rules is converted to DNF. For example, if the ruleset contained just the one rule above, the resulting DNF ruleset would be:
 
@@ -72,7 +72,7 @@ Note that there is an implicit `or` between each rule.
 
 Also, from here on we will omit the output portion of the rule, as they not considered during optimization.
 
-## Optimization
+### 3. Optimization
 
 
 
