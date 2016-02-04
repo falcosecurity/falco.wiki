@@ -16,7 +16,7 @@ In the pure packet filtering, one observation is that many packet filters have a
 
 ## Overview of proposed approach
 ### Redundancy across rules
-The starting assumption is that, like for packet filtering, the digwatch event filters in successive events will have a fairly regular structure, with a lot of overlap between rules. Let's assume the following ruleset (using macros defined in the [gist](https://gist.github.com/henridf/bddeed8c2334461ab8a5)):
+The key observation is that, like packet filters, the digwatch event filters in successive events will have a fairly regular structure, with a lot of overlap between rules. Let's assume the following ruleset (using macros defined in the [gist](https://gist.github.com/henridf/bddeed8c2334461ab8a5)):
 
 ```
 
