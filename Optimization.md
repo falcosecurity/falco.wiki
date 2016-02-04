@@ -97,7 +97,7 @@ A key question is _how_ to order each rule. For now let's assume a static, manua
 
 ### 4. Constructing the Control-Flow Graph
 
-The steps above were done over each filter independently. It is now time to put them together as one big CFG. Each node in the CFG corresponds to a single boolean clause (for example `evt.type=read` or `fd.name contains /bin`). From each non-terminal node there are two exiting arrows. The arrow going to the write is taken when the node evaluates to True. The arrow going down/left is taken when the node evaluates to False.
+The steps above were done over each filter independently. It is now time to put them together as one big CFG. Each node in the CFG corresponds to a single boolean clause (for example `evt.type=read` or `fd.name contains /bin`). From each non-terminal node there are two exiting branches. The branch going to the write is taken when the node evaluates to True. The branch going down/left is taken when the node evaluates to False.
 
 
 Here is a CFG:
@@ -117,11 +117,10 @@ This picture shows why we did steps 2 (DNF) and 3 (ordering) above: they give th
 
 Here is the CFG with such "shortcuts" introduced:
 
-![](https://cloud.githubusercontent.com/assets/1022041/12826645/dc187364-cb30-11e5-82b4-e6ab0afe489d.JPG)
+![](https://cloud.githubusercontent.com/assets/1022041/12826969/699a71fa-cb32-11e5-8908-cff4e89a9e2e.JPG)
 
+Note for example that when the first (upper-left) `read` evaluates to false, we jump straight to the third row, rather than going through the second row as we did in the non-optimized CFG. (This is a simple ruleset, but it is plausible to imagine many such rows starting with `read`, where this shortcut will be a significant saving). Similarly, note how the 'false' branch exiting `bash` has been similarly moved straight to `/etc/passwd` in the second row. 
 
-Note for example that when the first (upper-left) `read` evaluates to false, we jump straight to the third row, rather than going through the second row as we did in the non-optimized CFG. (This is a simple ruleset, but it is plausible to imagine many such rows starting with `read`, where this shortcut will be a significant saving).
-
-
+With this canonical CFG representation, the algorithm that creates shortcuts is a simple iterative pass over the CFG.  
 
 
