@@ -112,3 +112,13 @@ evt.type=write fd.typechar=f fd.name contains /sbin
 evt.type=connect fd.typechar=4
 evt.type=connect fd.typechar=6
 ```
+
+This picture shows why we did steps 2 (DNF) and 3 (ordering) above: they give the CFG a regular structure over which it is easy to introduce "shortcuts" that avoid redundant predicate evaluation. 
+
+Here is the CFG with such "shortcuts" introduced:
+
+![](https://cloud.githubusercontent.com/assets/1022041/12826645/dc187364-cb30-11e5-82b4-e6ab0afe489d.JPG)
+
+
+
+
