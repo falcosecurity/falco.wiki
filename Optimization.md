@@ -84,13 +84,12 @@ fd.dir contains /sbin and evt.type=write and fd.typechar=f and proc.pname=bash
 evt.type=write and fd.typechar=f and fd.dir contains /bin
 ```
 
-The re-ordered version would be:
+The re-ordered version would be (with whitespace inserted for legibility):
 
 ```
 evt.type=write and fd.typechar=f and proc.pname=bash and fd.dir contains /sbin
 evt.type=write and fd.typechar=f and                     fd.dir contains /bin 
 ```
-(whitespace inserted for legibility).
 
 
 A key question is _how_ to order each rule. For now let's assume a static, manually-defined ordering like the one above. (Smarter approaches that take into account which fields are used in successive rules are possible as a further optimization).
