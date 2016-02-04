@@ -97,7 +97,7 @@ A key question is _how_ to order each rule. For now let's assume a static, manua
 
 ### 4. Constructing the Control-Flow Graph
 
-The steps above were done over each filter independently. It is now time to put them together as one big CFG. The CFG
+The steps above were done over each filter independently. It is now time to put them together as one big CFG. Each node in the CFG corresponds to a single boolean clause (for example `evt.type=read` or `fd.name contains /bin`). From each non-terminal node there are two exiting arrows. The arrow going to the write is taken when the node evaluates to True. The arrow going down/left is taken when the node evaluates to False.
 
 
 
@@ -105,12 +105,4 @@ The steps above were done over each filter independently. It is now time to put 
 
 
 
-```
-evt.type=write and fd.typechar=f and fd.dir contains /sbin  
-evt.type=write and fd.typechar=f and fd.dir contains /bin 
-evt.type=write and fd.typechar=f and fd.dir contains /var/log and fd.buffer contains Error
-evt.type=write and fd.typechar=f and fd.name contains *.log and fd.buffer contains Error
-evt.type=read and fd.typechar=f and fd.name=/etc/passwd
-evt.type=connect and fd.typechar=4
 
-```
