@@ -122,7 +122,7 @@ Here is the CFG with such "shortcuts" introduced:
 
 ![](https://cloud.githubusercontent.com/assets/1022041/12826969/699a71fa-cb32-11e5-8908-cff4e89a9e2e.JPG)
 
-Note for example that when the first (upper-left) `read` evaluates to false, we jump straight to the third row, rather than going through the second row as we did in the non-optimized CFG. (This is a simple ruleset, but it is plausible to imagine many such rows starting with `read`, where this shortcut will be a significant saving). Similarly, note how the 'false' branch exiting `bash` has been similarly moved straight to `/etc/passwd` in the second row. 
+Note for example that when the first (upper-left) `read` evaluates to false, we jump straight to the third row, rather than going through the second row as we did in the non-optimized CFG. (This is a simple ruleset, but it is plausible to imagine many such rows starting with `read`, where this shortcut will be a significant saving). Similarly, note how the 'false' branch exiting `bash` has been similarly moved straight to `/etc/passwd` in the second row. We won't comment every shortcut here but there are more in the Figure.
 
 With this canonical CFG representation, the algorithm that creates shortcuts is a simple iterative pass over the CFG.  
 
