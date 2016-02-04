@@ -12,9 +12,9 @@ In these systems, there is usually some insight into the underlying "structure" 
 
 For example, in snort, filtering is separated into two distinct pieces, one for handling header filtering and another for arbitrary string over packet payloads. Header filtering is applied first in order to "cheaply" drop as many packets as possible before string matching - but also, to reduce the set of string matching rules that need to be searched over.
 
-In the "pure" packet filtering, one observation is that many packet filters have a regular structure that can be advantageously optimized for. 
+In the pure packet filtering, one observation is that many packet filters have a regular structure that can be advantageously optimized for. This is what libpcap does for example (more details in the BPF+ paper).
 
-## Overview
+## Overview of proposed approach
 
 The starting assumption is that, like for packet filtering, the digwatch event filters in successive events will have a fairly regular structure, with a lot of overlap between rules. Intuitively, consider the following ruleset (which uses macros defined in the above-linked gist):
 
