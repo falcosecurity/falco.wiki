@@ -42,7 +42,8 @@ The question is now how to implement RPE on a digwatch ruleset. The remainder of
 - My plan is to do the optimization in Lua, and then call c++ functions to construct the resulting optimized CFG that is used by the c++ runtime over the event stream.
 
 
-## 1. Macro Substitution
+## Optimization
+### 1. Macro Substitution
 
 The first step is to parse the macros and rules, and expand all the relevant macros into their assorted rules. For example, given these macros:
 ```
