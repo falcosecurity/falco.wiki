@@ -100,9 +100,15 @@ A key question is _how_ to order each rule. For now let's assume a static, manua
 The steps above were done over each filter independently. It is now time to put them together as one big CFG. Each node in the CFG corresponds to a single boolean clause (for example `evt.type=read` or `fd.name contains /bin`). From each non-terminal node there are two exiting arrows. The arrow going to the write is taken when the node evaluates to True. The arrow going down/left is taken when the node evaluates to False.
 
 
+Here is a CFG:
 
+![](https://cloud.githubusercontent.com/assets/1022041/12826631/c72f42ac-cb30-11e5-94e2-d77904d8180b.JPG)
 
-
-
-
-
+which corresponds to the following ruleset:
+```
+evt.type=read fd.typechar=f proc.pname=bash fd.name contains /etc/sudoers
+evt.type=read fd.typechar=f fd.name contains /etc/passwd
+evt.type=write fd.typechar=f fd.name contains /sbin
+evt.type=connect fd.typechar=4
+evt.type=connect fd.typechar=6
+```
