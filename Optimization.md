@@ -113,6 +113,9 @@ evt.type=connect fd.typechar=4
 evt.type=connect fd.typechar=6
 ```
 
+### 5. Optimizing the Control-Flow Graph
+
+
 This picture shows why we did steps 2 (DNF) and 3 (ordering) above: they give the CFG a regular structure over which it is easy to introduce "shortcuts" that avoid redundant predicate evaluation. 
 
 Here is the CFG with such "shortcuts" introduced:
