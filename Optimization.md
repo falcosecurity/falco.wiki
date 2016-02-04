@@ -44,7 +44,7 @@ The question is now how to implement RPE on a digwatch ruleset. The remainder of
 
 ## Optimization
 
-This section describes the optimization algorithm.
+This section describes the optimization algorithm. The first three steps serve to get the rule set in a canonical representation on which it will then be easy to do redundant predicate elimination (steps x and y)
 
 ### 1. Macro Substitution
 
@@ -75,7 +75,30 @@ Note that there is an implicit `or` between each rule.
 
 Also, from here on we will omit the output portion of the rule, as they not considered during optimization.
 
-### 3. Optimization
+### 3. Filter reordering
+
+We then "sort" each filter so that successive event fields are considered in the same order. We can do this because the _and_ operator is commutative. For example, if we had two rules like so:
+
+```
+fd.dir contains /sbin and evt.type=write and fd.typechar=f and proc.pname=bash
+evt.type=write and fd.typechar=f and fd.dir contains /bin
+```
+
+The re-ordered version would be:
+
+```
+evt.type=write and fd.typechar=f and proc.pname=bash and fd.dir contains /sbin
+evt.type=write and fd.typechar=f and                     fd.dir contains /bin 
+```
+(whitespace inserted for legibility).
+
+
+A key question is _how_ to order each rule. For now let's assume a static, manually-defined ordering like the one above. (Smarter approaches that take into account which fields are used in successive rules are possible as a further optimization).
+
+
+### 4. Constructing the Control-Flow Graph
+
+The steps above were done over each filter independently. It is now time to put them together as one big CFG. The CFG
 
 
 
@@ -92,4 +115,3 @@ evt.type=read and fd.typechar=f and fd.name=/etc/passwd
 evt.type=connect and fd.typechar=4
 
 ```
-
