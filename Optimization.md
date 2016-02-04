@@ -15,8 +15,8 @@ For example, in snort, filtering is separated into two distinct pieces, one for 
 In the pure packet filtering, one observation is that many packet filters have a regular structure that can be advantageously optimized for. This is what libpcap does for example (more details in the BPF+ paper).
 
 ## Overview of proposed approach
-
-The starting assumption is that, like for packet filtering, the digwatch event filters in successive events will have a fairly regular structure, with a lot of overlap between rules. Intuitively, consider the following ruleset (which uses macros defined in the [gist](https://gist.github.com/henridf/bddeed8c2334461ab8a5)):
+### Redundancy across rules
+The starting assumption is that, like for packet filtering, the digwatch event filters in successive events will have a fairly regular structure, with a lot of overlap between rules. Let's assume the following ruleset (using macros defined in the [gist](https://gist.github.com/henridf/bddeed8c2334461ab8a5)):
 
 ```
 
@@ -25,14 +25,21 @@ interactive write | file_info
 write logs has_error | file_info file_contents
 ```
 
-Now, let's consider an event that matches neither of the above four rules, which should be the common case for an alerting system like `digwatch`. The digwatch processor will therefore have to evaluate it against all four rules. 
+Now, consider an incoming event that matches neither of the three rules. 
 
-The naive approach would be to evaluate each filter against the incoming event, in order. This would of course be inefficient, as we would evaluate the `write` clause (which is composed of multiple sub-clauses) three times, where we only need to evaluate it once. 
+The naive approach would be to evaluate each filter against the event, in order. But this would be inefficient: we would evaluate the `write` clause (itself composed of multiple sub-clauses) three times, where we only need to evaluate it once. 
 
-Of course, the claim is not that _all_ rules will have commonality, but that many sub-groups of them will. As another example, consider a set of network-related rules, that differ only in IP address or in traffic direction.
+Of course, the claim is not that _all_ rules will have such commonality, but that many sub-groups of them will. As another example, consider a set of network-related rules, that differ only in IP address or in traffic direction.
 
 
+### Redundant predicate evaluation
 
+Our goal is therefore to avoid redundant evaluation of clauses in successive rules. The term for this is  _redundant predicate elimination_. While this optimization is not highly profitable in traditional languages (because redundant predicates do not occur very often), it is very relevant in the special case of predicate languages. And indeed it is the core of the BPF optimization approach (for details see the [BPF+ paper](http://research.microsoft.com/en-us/um/people/abegel/papers/bpf.pdf).
+
+The question is now how to implement RPE on a digwatch ruleset. The remainder of this design doc outlines a proposed approach that seems simple enough to implement in the course of this project. Before jumping into details, a few high-level points:
+
+- The approach is based on a control-flow graph intermediate representation (IR) of the rule set. This IR is useful not only for the specific optimization proposed here, but also for other possible optimizations that could be added further out. In other words, it is a good basis for future extensions.
+- My plan is to do the optimization in Lua, and then call c++ functions to construct the resulting optimized CFG that is used by the c++ runtime over the event stream.
 
 
 ## 1. Macro Substitution
