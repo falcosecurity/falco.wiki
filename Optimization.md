@@ -120,5 +120,8 @@ Here is the CFG with such "shortcuts" introduced:
 ![](https://cloud.githubusercontent.com/assets/1022041/12826645/dc187364-cb30-11e5-82b4-e6ab0afe489d.JPG)
 
 
+Note for example that when the first (upper-left) `read` evaluates to false, we jump straight to the third row, rather than going through the second row as we did in the non-optimized CFG. (This is a simple ruleset, but it is plausible to imagine many such rows starting with `read`, where this shortcut will be a significant saving).
+
+
 
 
