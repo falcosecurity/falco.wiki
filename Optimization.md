@@ -4,9 +4,9 @@ This page provides an outline of an optimization scheme for digwatch filters. Th
 
 ## Background
 
-If we model our set of rules as a boolean function on syscalls (which would be a simplifying assumption), then a set can be equivalently represented as a binary decision diagram, and the optimization of the set reduces to a problem which is NP-complete ("Constructing optimal binary decision trees is NP-complete", Hyafil and Rivest, 1976).
+If we model our set of rules as a boolean function on syscalls (a simplifying assumption), then a set can be equivalently represented as a binary decision diagram. Since the optimization of BDDs is NP-complete ("Constructing optimal binary decision trees is NP-complete", Hyafil and Rivest, 1976), any optimization approach will have to be heuristic-based. 
 
-The consequence is that any optimization approach will have to be heuristic-based. This isn't such a dire situation though - the same holds for packet filtering, network IDS, and related domains, where a number of practical filtering systems have successfully been built.
+This isn't an entirely dire situation: the same holds for packet filtering, network IDS, and related domains, where a number of practical filtering systems have successfully been built.
 
 In these systems, there is usually some insight into the underlying "structure" of the problem that shapes the solution. 
 
