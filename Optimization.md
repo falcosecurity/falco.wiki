@@ -43,6 +43,9 @@ The question is now how to implement RPE on a digwatch ruleset. The remainder of
 
 
 ## Optimization
+
+This section describes the optimization algorithm.
+
 ### 1. Macro Substitution
 
 The first step is to parse the macros and rules, and expand all the relevant macros into their assorted rules. For example, given these macros:
