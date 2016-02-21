@@ -34,9 +34,9 @@ With the above two macros, we can rewrite the filter
 
 as
 
-`interactive write fd.directory contains /sbin or fd.directory contains /usr/bin`. 
+`interactive and write and fd.directory contains /sbin or fd.directory contains /usr/bin`. 
 
 And adding another macro `interactive: fd.directory contains /sbin or fd.directory contains /usr/bin`, we can shorten the filter further to:
 
-`interactive write sysdirs`.
+`interactive and write and sysdirs`.
 
