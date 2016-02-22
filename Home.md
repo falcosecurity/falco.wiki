@@ -1,7 +1,5 @@
 ### Digwatch.
 
-*Bandits beware: The sheriff is coming to containerville*
-
 The goal of this project is to build a security incident detection system that is driven by a stream of sysdig events. 
 
 ## Background
