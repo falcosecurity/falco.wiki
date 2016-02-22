@@ -40,3 +40,38 @@ And adding another macro `interactive: fd.directory contains /sbin or fd.directo
 
 `interactive and write and sysdirs`.
 
+
+## Full Example
+
+```
+read:       (syscall.type=open or syscall.type=openat) and evt.arg.flags contains O_RDONLY
+write:      (((syscall.type=open and evt.dir=<) or (syscall.type=openat and evt.dir=>)) 
+                and (evt.arg.flags contains O_WRONLY or evt.arg.flags contains O_RDWR or evt.arg.flags contains O_CREAT))
+             or (syscall.type=mkdir and evt.dir=>) or (syscall.type=creat and evt.dir=<)
+             or (syscall.type=chmod and evt.dir=<) or (syscall.type=rename and evt.dir=<)
+inbound: (syscall.type=listen and evt.dir=>) or (syscall.type=accept and evt.dir=<)
+outbound: ((syscall.type=connect and evt.dir=<) or (syscall.type=sendto and evt.dir=>)) and (fd.typechar=4 or fd.typechar=6)
+createp: (syscall.type=clone or syscall.type=execve) and evt.dir=<
+
+has_error: evt.buffer contains error or evt.buffer contains Error or evt.buffer contains ERROR
+bindirs: fd.directory contains /sbin or fd.directory contains /bin or fd.directory contains /usr/bin
+           or fd.directory contains /boot or fd.directory contains /lib
+logs: fd.directory contains /var/log or fd.filename contains *.log
+
+file_info: %proc.name %syscall.type %fd.name %evt.arg.flags
+file_contents: %evt.buffer
+network_info: %proc.name %syscall.type %fd.l4proto %fd.name
+
+interactive: evt.type=execve and proc.pname=bash
+db_servers: fd.rip=10.1.2.1 or fd.rip=10.1.2.2 or fd.rip=10.1.2.3
+
+
+write and bindirs | file_info
+syscall.type=chmod and bindirs | file_info
+
+interactive and write | file_info
+write and logs and has_error | file_info file_contents
+
+outbound and not db_servers and fd.rport!=3306 | network_info
+inbound and fd.lport!=80 | network_info
+```
