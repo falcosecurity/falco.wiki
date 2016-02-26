@@ -84,3 +84,26 @@ Apache Benchmark 2.4.7:
 
     Average: 5468.99 Requests Per Second
 ```
+
+
+#### digwatch
+
+```
+Apache Benchmark 2.4.7:
+    pts/apache-1.6.1
+    Test 1 of 1
+    Estimated Trial Run Count:    3
+    Estimated Time To Completion: 14 Minutes
+        Running Pre-Test Script @ 21:00:08
+        Started Run 1 @ 21:00:13
+        Started Run 2 @ 21:05:45
+        Started Run 3 @ 21:11:18  [Std. Dev: 0.14%]
+        Running Post-Test Script @ 21:16:48
+
+    Test Results:
+        3035.86
+        3030.93
+        3039.23
+
+    Average: 3035.34 Requests Per Second
+```
