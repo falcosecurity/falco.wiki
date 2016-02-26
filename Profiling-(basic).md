@@ -43,4 +43,20 @@ Apache Benchmark 2.4.7:
     Average: 8394.44 Requests Per Second
 ```
 
+```
+Apache Benchmark 2.4.7:
+    pts/apache-1.6.1
+    Test 1 of 1
+    Estimated Trial Run Count:    3
+    Estimated Time To Completion: 12 Minutes
+        Running Pre-Test Script @ 19:32:49
+        Started Run 1 @ 19:32:54
+        Started Run 2 @ 19:38:25
+        Started Run 3 @ 19:44:02  [Std. Dev: 0.95%]
+        Running Post-Test Script @ 19:49:30
 
+    Test Results:
+        3038.97
+        2996.3
+        3051.21
+```
