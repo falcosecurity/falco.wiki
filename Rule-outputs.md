@@ -12,6 +12,7 @@ Here are some simple examples:
 - being able to specify which file a given rule's output goes to
 - specifying that a rule (or all rules) should be piped into some other tool or transport. For example send out an alert some REST API.
 ​
+
 Taking things a bit further, we could envision generalized "post-processing" of rule outputs. 
 This is somewhat similar to what chisels do for a single filter today.
 ​
@@ -36,4 +37,9 @@ rule ... -> suppress_dupes(evt, "fieldname")
 ```
 ​
 ​
-The API presented to these Lua functions is a subset of the existing Lua Chisel API (maybe with some minor additions/changes). For sure, it will need `chisel.request_field()` and `evt.field()`.
+The API available to these Lua functions is a subset of the existing Lua Chisel API (maybe with some minor additions/changes). For sure, it will need `chisel.request_field()` and `evt.field()`.
+
+Taking things _much_ further out, these Lua functions could be given an API allowing them to modify the ruleset on the fly, adding or inserting rules. This enables a broad range of approaches to baselining, learning, and adaptation.
+
+
+
