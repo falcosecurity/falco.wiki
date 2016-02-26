@@ -10,7 +10,7 @@ Here are some simple examples:
 ​
 - associating severities with events, like in syslog (@loris).
 - being able to specify which file a given rule's output goes to
-- specifying that a rule (or all rules) should be piped into some other tool or transport. For example send out an alert some REST API.
+- specifying that a rule (or all rules) should be piped into some other tool or transport. For example send out an alert to some REST API.
 ​
 
 Taking things a bit further, we could envision generalized "post-processing" of rule outputs. 
