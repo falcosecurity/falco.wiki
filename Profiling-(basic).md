@@ -6,6 +6,10 @@ I used phoronix test suite to run some benchmarks. For a given benchmark, I did 
 - Sysdig baseline background: `sysdig proc.pid=0` while test suite runs
 - Digwatch: `digwatch` runs with a reasonable size ruleset. most events do *not* match the ruleset, which means that most of the digwatch-compiled filter will be evaluated for most events. 
 
+## Environment
+
+I ran all these tests on a Linux VM (Ubuntu) running in VirtualBox on Mac. The VM had two CPUs and 2GB RAM.
+
 ## Test results
 
 ### pts/apache-1.6.1
