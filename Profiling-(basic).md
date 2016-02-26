@@ -6,7 +6,14 @@ I used phoronix test suite to run some benchmarks. For a given benchmark, I did 
 - Sysdig baseline background: `sysdig proc.pid=0` while test suite runs
 - Digwatch: `digwatch` runs with a reasonable size ruleset. most events do *not* match the ruleset, which means that most of the digwatch-compiled filter will be evaluated for most events. 
 
-(The ruleset is [here](https://gist.githubusercontent.com/henridf/bddeed8c2334461ab8a5/raw/fafc2893c9f0c79be5d8bf41d7eb9024d01a0f26/defs.txt))
+The full ruleset is [here](https://gist.githubusercontent.com/henridf/bddeed8c2334461ab8a5/raw/fafc2893c9f0c79be5d8bf41d7eb9024d01a0f26/defs.txt). After parsing/expansion, it is equivalent to this filter:
+
+```
+(((((((syscall.type = write and (fd.type = directory or fd.type = file and (((fd.directory = /usr/sbin or fd.directory = /bin or fd.directory = /sbin or fd.directory = /usr/bin or (((syscall.type = rename or syscall.type = mkdir or (((syscall.type = unlink_at or syscall.type = remove or syscall.type = rmdir or syscall.type = unlink and ((((evt.arg[0] contains /bin or evt.arg[0] contains /sbin or evt.arg[0] contains /usr/bin or evt.arg[0] contains /usr/sbin or (((evt.arg[1] contains /bin or evt.arg[1] contains /sbin or evt.arg[1] contains /usr/bin or evt.arg[1] contains /usr/sbin or ((((syscall.type = read and evt.dir = > and (fd.type = directory or fd.type = file and fd.name contains .so and ( not (((fd.directory contains /lib/x86_64-linux-gnu or fd.directory contains /usr/lib/x86_64-linux-gnu or fd.directory contains /usr/lib/sudo or ((fd.directory contains /lib64 or fd.directory contains /user/lib64 or fd.directory contains /usr/libexec) or evt.res = EACCES or (syscall.type = setns and proc.name != sysdig or (((syscall.type = listen and evt.dir = > or (syscall.type = accept and evt.dir = < and ( not (fd.lport = 22 or (fd.lport = 9300 or fd.lport = 9200)
+``` 
+
+
+
 ## Environment
 
 I ran all these tests on a Linux VM (Ubuntu) running in VirtualBox on Mac. The VM had two CPUs and 2GB RAM.
