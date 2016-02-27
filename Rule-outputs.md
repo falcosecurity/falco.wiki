@@ -28,11 +28,11 @@ Here's a strawman syntax proposal:
 // Handled as currently: output interpreted like sysdig -p argument
 rule ... | Shared object loaded from unexpected place (%evt.time, %evt.type, %proc.name, %fd.name)
 ​
-// New: use -> operator to indicate sending into a Lua function:
-rule ... -> syslog(evt, WARN, "%evt.time, %evt.type, %proc.name, %fd.name")
-rule ... -> write_to_file(evt, "filename.txt")
-rule ... -> send_http(evt, "http://pagerduty.com/rest/alert?id=xyz")
-rule ... -> suppress_dupes(evt, "fieldname")
+// New: use function call syntax to indicate sending into a Lua function:
+rule ... | syslog(evt, WARN, "%evt.time, %evt.type, %proc.name, %fd.name")
+rule ... | write_to_file(evt, "filename.txt")
+rule ... | send_http(evt, "http://pagerduty.com/rest/alert?id=xyz")
+rule ... | suppress_dupes(evt, "fieldname")
 ​
 ```
 ​
