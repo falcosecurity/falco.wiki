@@ -49,21 +49,23 @@ Apache Benchmark 2.4.7:
     pts/apache-1.6.1
     Test 1 of 1
     Estimated Trial Run Count:    3
-    Estimated Time To Completion: 12 Minutes
-        Running Pre-Test Script @ 19:32:49
-        Started Run 1 @ 19:32:54
-        Started Run 2 @ 19:38:25
-        Started Run 3 @ 19:44:02  [Std. Dev: 0.95%]
-        Running Post-Test Script @ 19:49:30
+    Estimated Time To Completion: 11 Minutes
+        Running Pre-Test Script @ 02:43:12
+        Started Run 1 @ 02:43:17
+        Started Run 2 @ 02:47:52
+        Started Run 3 @ 02:52:28  [Std. Dev: 0.28%]
+        Running Post-Test Script @ 02:57:02
 
     Test Results:
-        3038.97
-        2996.3
-        3051.21
+        3680.96
+        3668.18
+        3660.68
+
+    Average: 3669.94 Requests Per Second
 ```
 
-#### open-scap
-Given that sysdig seemed very low, I also ran with `open-scap`:
+#### scap-open
+Given that sysdig seemed very low, I also ran with `scap-open`:
 
 ```
 Apache Benchmark 2.4.7:
