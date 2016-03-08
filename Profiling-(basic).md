@@ -1,4 +1,4 @@
-This page documents some (very basic) profiling of digwatch that I did on 2016-02-25. 
+This page documents some (very basic) profiling of digwatch that I did on 2016-03-07. 
 
 ## Methodology
 I used phoronix test suite to run some benchmarks. For a given benchmark, I did three runs:
@@ -6,17 +6,17 @@ I used phoronix test suite to run some benchmarks. For a given benchmark, I did 
 - Sysdig: `sysdig proc.pid=0` while test suite runs
 - Digwatch: `digwatch` runs with a reasonable size ruleset. most events do *not* match the ruleset, which means that most of the digwatch-compiled filter will be evaluated for most events. 
 
-The full ruleset is [here](https://gist.githubusercontent.com/henridf/bddeed8c2334461ab8a5/raw/fafc2893c9f0c79be5d8bf41d7eb9024d01a0f26/defs.txt). After parsing/expansion, it is equivalent to this filter:
+The full ruleset is [here](https://github.com/draios/digwatch/blob/972c84707fd7a786214cc0fbb4a8b753a0488ebb/rules/base.txt). It comprises 18 rules. Many of these rules just have a few expressions, but some are very long. In particular, one rule uses `system_binaries`, which expands to something like `proc.name in (truncate, sha1sum, numfmt, fmt, fold, uniq,...`, enumerating over one hundred names. The full rule is `fd.sockfamily = ip and system_binaries`, which means that for every network read/write event, a comparison of the process name will be made against this list of 100+ names.
 
-```
-(((((((syscall.type = write and (fd.type = directory or fd.type = file and (((fd.directory = /usr/sbin or fd.directory = /bin or fd.directory = /sbin or fd.directory = /usr/bin or (((syscall.type = rename or syscall.type = mkdir or (((syscall.type = unlink_at or syscall.type = remove or syscall.type = rmdir or syscall.type = unlink and ((((evt.arg[0] contains /bin or evt.arg[0] contains /sbin or evt.arg[0] contains /usr/bin or evt.arg[0] contains /usr/sbin or (((evt.arg[1] contains /bin or evt.arg[1] contains /sbin or evt.arg[1] contains /usr/bin or evt.arg[1] contains /usr/sbin or ((((syscall.type = read and evt.dir = > and (fd.type = directory or fd.type = file and fd.name contains .so and ( not (((fd.directory contains /lib/x86_64-linux-gnu or fd.directory contains /usr/lib/x86_64-linux-gnu or fd.directory contains /usr/lib/sudo or ((fd.directory contains /lib64 or fd.directory contains /user/lib64 or fd.directory contains /usr/libexec) or evt.res = EACCES or (syscall.type = setns and proc.name != sysdig or (((syscall.type = listen and evt.dir = > or (syscall.type = accept and evt.dir = < and ( not (fd.lport = 22 or (fd.lport = 9300 or fd.lport = 9200)
-``` 
+
+
 
 
 
 ## Environment
 
-I ran all these tests on a Linux VM (Ubuntu) running in VirtualBox on Mac. The VM had two CPUs and 2GB RAM.
+I ran all these tests on a m3.large EC2 instance (2vCPU, 6.5 ECU, 7.5 GB RAM) running in VirtualBox.
+
 
 ## Test results
 
@@ -24,23 +24,22 @@ I ran all these tests on a Linux VM (Ubuntu) running in VirtualBox on Mac. The V
 
 #### Baseline
 ```
-Apache Benchmark 2.4.7:
     pts/apache-1.6.1
     Test 1 of 1
     Estimated Trial Run Count:    3
-    Estimated Time To Completion: 10 Minutes
-        Running Pre-Test Script @ 18:05:45
-        Started Run 1 @ 18:05:50
-        Started Run 2 @ 18:07:52
-        Started Run 3 @ 18:09:56  [Std. Dev: 1.48%]
-        Running Post-Test Script @ 18:11:54
+    Estimated Time To Completion: 11 Minutes
+        Running Pre-Test Script @ 01:44:23
+        Started Run 1 @ 01:44:28
+        Started Run 2 @ 01:45:41
+        Started Run 3 @ 01:46:55  [Std. Dev: 0.13%]
+        Running Post-Test Script @ 01:48:06
 
     Test Results:
-        8393.71
-        8270.31
-        8519.31
+        14204.51
+        14176.43
+        14171.68
 
-    Average: 8394.44 Requests Per Second
+    Average: 14184.21 Requests Per Second
 ```
 
 #### Sysdig
