@@ -227,4 +227,13 @@ Description: Redis is an open-source data structure server.
 
 #### Digwatch
 
-
+    pts/redis-1.0.0 [Test: LPOP]
+    Average: 251661.67 
+    pts/redis-1.0.0 [Test: SADD]
+    Average: 263510.03 
+    pts/redis-1.0.0 [Test: LPUSH]
+    Average: 260832.80 
+    pts/redis-1.0.0 [Test: GET]
+    Average: 273704.97 
+    pts/redis-1.0.0 [Test: SET]
+    Average: 252833.55 
