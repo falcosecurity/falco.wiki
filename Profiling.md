@@ -199,6 +199,7 @@ Description: Redis is an open-source data structure server.
 
 #### Baseline
 
+```
     pts/redis-1.0.0 [Test: LPOP]
     Average: 966618.46 
     pts/redis-1.0.0 [Test: SADD]
@@ -209,6 +210,8 @@ Description: Redis is an open-source data structure server.
     Average: 940949.52 
     pts/redis-1.0.0 [Test: SET]
     Average: 752518.65
+```
+
 
 #### Sysdig
 
