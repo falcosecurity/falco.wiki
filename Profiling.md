@@ -193,6 +193,38 @@ SQLite 3.8.10.2:
 ```
 
 
+### pts/redis
 
+Description: Redis is an open-source data structure server.
+
+#### Baseline
+
+    pts/redis-1.0.0 [Test: LPOP]
+    Average: 966618.46 
+    pts/redis-1.0.0 [Test: SADD]
+    Average: 823741.15 
+   pts/redis-1.0.0 [Test: LPUSH]
+    Average: 774072.29 
+    pts/redis-1.0.0 [Test: GET]
+    Average: 940949.52 
+    pts/redis-1.0.0 [Test: SET]
+    Average: 752518.65
+
+#### Sysdig
+
+
+    pts/redis-1.0.0 [Test: LPOP]
+    Average: 400705.42 
+    pts/redis-1.0.0 [Test: SADD]
+    Average: 413125.63 
+    pts/redis-1.0.0 [Test: LPUSH]
+    Average: 400857.47 
+    pts/redis-1.0.0 [Test: GET]
+    Average: 430744.76 
+    pts/redis-1.0.0 [Test: SET]
+    Average: 397147.63 
+
+
+#### Digwatch
 
 
