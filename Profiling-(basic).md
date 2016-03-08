@@ -15,7 +15,7 @@ The full ruleset is [here](https://github.com/draios/digwatch/blob/972c84707fd7a
 
 ## Environment
 
-I ran all these tests on a m3.large EC2 instance (2vCPU, 6.5 ECU, 7.5 GB RAM) running in VirtualBox.
+I ran all these tests on a m3.large EC2 instance (2vCPU, 6.5 ECU, 7.5 GB RAM).
 
 
 ## Test results
