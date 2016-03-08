@@ -92,21 +92,22 @@ Apache Benchmark 2.4.7:
 #### digwatch
 
 ```
+
 Apache Benchmark 2.4.7:
     pts/apache-1.6.1
     Test 1 of 1
     Estimated Trial Run Count:    3
-    Estimated Time To Completion: 14 Minutes
-        Running Pre-Test Script @ 21:00:08
-        Started Run 1 @ 21:00:13
-        Started Run 2 @ 21:05:45
-        Started Run 3 @ 21:11:18  [Std. Dev: 0.14%]
-        Running Post-Test Script @ 21:16:48
+    Estimated Time To Completion: 11 Minutes
+        Running Pre-Test Script @ 03:17:04
+        Started Run 1 @ 03:17:09
+        Started Run 2 @ 03:21:44
+        Started Run 3 @ 03:26:20  [Std. Dev: 0.70%]
+        Running Post-Test Script @ 03:30:56
 
     Test Results:
-        3035.86
-        3030.93
-        3039.23
+        3688.38
+        3662.13
+        3637.37
 
-    Average: 3035.34 Requests Per Second
+    Average: 3662.63 Requests Per Second
 ```
