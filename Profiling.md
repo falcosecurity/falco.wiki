@@ -117,6 +117,25 @@ Apache Benchmark 2.4.7:
 
 ### pts/nginx
 
+#### baseline
+NGINX Benchmark 1.0.11:
+    pts/nginx-1.1.0
+    Test 1 of 1
+    Estimated Trial Run Count:    3
+    Estimated Time To Completion: 5 Minutes
+        Running Pre-Test Script @ 19:27:18
+        Started Run 1 @ 19:27:23
+        Started Run 2 @ 19:28:00
+        Started Run 3 @ 19:28:37  [Std. Dev: 0.40%]
+        Running Post-Test Script @ 19:29:11
+
+    Test Results:
+        14543.39
+        14579.73
+        14658.75
+
+    Average: 14593.96 Requests Per Second
+
 #### sysdig
 
     pts/nginx-1.1.0
