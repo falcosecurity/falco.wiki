@@ -24,22 +24,23 @@ I ran all these tests on a m3.large EC2 instance (2vCPU, 6.5 ECU, 7.5 GB RAM) ru
 
 #### Baseline
 ```
+Apache Benchmark 2.4.7:
     pts/apache-1.6.1
     Test 1 of 1
     Estimated Trial Run Count:    3
-    Estimated Time To Completion: 11 Minutes
-        Running Pre-Test Script @ 01:44:23
-        Started Run 1 @ 01:44:28
-        Started Run 2 @ 01:45:41
-        Started Run 3 @ 01:46:55  [Std. Dev: 0.13%]
-        Running Post-Test Script @ 01:48:06
+    Estimated Time To Completion: 4 Minutes
+        Running Pre-Test Script @ 01:58:53
+        Started Run 1 @ 01:58:58
+        Started Run 2 @ 02:01:02
+        Started Run 3 @ 02:03:06  [Std. Dev: 0.02%]
+        Running Post-Test Script @ 02:05:09
 
     Test Results:
-        14204.51
-        14176.43
-        14171.68
+        8234.93
+        8238.81
+        8237.85
 
-    Average: 14184.21 Requests Per Second
+    Average: 8237.20 Requests Per Second
 ```
 
 #### Sysdig
