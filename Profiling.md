@@ -22,6 +22,8 @@ I ran all these tests on a m3.large EC2 instance (2vCPU, 6.5 ECU, 7.5 GB RAM).
 
 ### pts/apache-1.6.1
 
+Description: This is a test of ab, which is the Apache benchmark program. This test profile measures how many requests per second a given system can sustain when carrying out 1,000,000 requests with 100 requests being carried out concurrently.
+
 #### Baseline
 ```
 Apache Benchmark 2.4.7:
@@ -111,3 +113,86 @@ Apache Benchmark 2.4.7:
 
     Average: 3662.63 Requests Per Second
 ```
+
+
+### pts/nginx
+
+I only ran this test suite for baseline and sysdig, and found very similar results as for pts/apache.
+
+### pts/sqlite
+
+Description: This is a simple benchmark of SQLite. At present this test profile just measures the time to perform a pre-defined number of insertions on an indexed database.
+
+#### Baseline
+
+```
+SQLite 3.8.10.2:
+    pts/sqlite-1.9.0 [Test Target: Default Test Directory]
+    Test 1 of 1
+    Estimated Trial Run Count:    3
+    Estimated Time To Completion: 22 Minutes
+        Running Pre-Test Script @ 17:25:06
+        Started Run 1 @ 17:25:06
+        Running Interim Test Script @ 17:25:41
+        Started Run 2 @ 17:25:43
+        Running Interim Test Script @ 17:26:14
+        Started Run 3 @ 17:26:16  [Std. Dev: 0.26%]
+        Running Post-Test Script @ 17:26:48
+
+    Test Results:
+        31.495387077332
+        31.396175861359
+        31.336725950241
+
+    Average: 31.41 Seconds
+```
+
+#### sysdig
+
+```
+SQLite 3.8.10.2:
+    pts/sqlite-1.9.0 [Test Target: Default Test Directory]
+    Test 1 of 1
+    Estimated Trial Run Count:    3
+    Estimated Time To Completion: 2 Minutes
+        Running Pre-Test Script @ 17:27:25
+        Started Run 1 @ 17:27:25
+        Running Interim Test Script @ 17:27:59
+        Started Run 2 @ 17:28:01
+        Running Interim Test Script @ 17:28:33
+        Started Run 3 @ 17:28:35  [Std. Dev: 0.25%]
+        Running Post-Test Script @ 17:29:06
+
+    Test Results:
+        31.677146911621
+        31.592041015625
+        31.519660949707
+```
+
+#### digwatch
+
+```
+SQLite 3.8.10.2:
+    pts/sqlite-1.9.0 [Test Target: Default Test Directory]
+    Test 1 of 1
+    Estimated Trial Run Count:    3
+    Estimated Time To Completion: 2 Minutes
+        Running Pre-Test Script @ 17:35:03
+        Started Run 1 @ 17:35:03
+        Running Interim Test Script @ 17:35:38
+        Started Run 2 @ 17:35:40
+        Running Interim Test Script @ 17:36:12
+        Started Run 3 @ 17:36:14  [Std. Dev: 0.12%]
+        Running Post-Test Script @ 17:36:46
+
+    Test Results:
+        32.052881002426
+        31.976752996445
+        32.033918142319
+
+```
+
+
+
+
+
