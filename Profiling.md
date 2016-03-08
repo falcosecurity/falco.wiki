@@ -117,7 +117,44 @@ Apache Benchmark 2.4.7:
 
 ### pts/nginx
 
-I only ran this test suite for baseline and sysdig, and found very similar results as for pts/apache.
+#### sysdig
+
+    pts/nginx-1.1.0
+    Test 1 of 1
+    Estimated Trial Run Count:    3
+    Estimated Time To Completion: 6 Minutes
+        Running Pre-Test Script @ 19:04:19
+        Started Run 1 @ 19:04:24
+        Started Run 2 @ 19:05:42
+        Started Run 3 @ 19:06:59  [Std. Dev: 0.31%]
+        Running Post-Test Script @ 19:08:15
+
+    Test Results:
+        6688.89
+        6664.58
+        6647.52
+
+    Average: 6667.00 Requests Per Second
+
+#### digwatch
+
+NGINX Benchmark 1.0.11:
+    pts/nginx-1.1.0
+    Test 1 of 1
+    Estimated Trial Run Count:    3
+    Estimated Time To Completion: 5 Minutes
+        Running Pre-Test Script @ 19:10:42
+        Started Run 1 @ 19:10:47
+        Started Run 2 @ 19:12:07
+        Started Run 3 @ 19:13:28  [Std. Dev: 0.09%]
+        Running Post-Test Script @ 19:14:47
+
+    Test Results:
+        6404.28
+        6404.23
+        6414.74
+
+    Average: 6407.75 Requests Per Second
 
 ### pts/sqlite
 
