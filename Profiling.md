@@ -53,6 +53,13 @@ Profile of system calls for nginx:
 799420              connect
 ```
 
+There isn't anything that jumps out as particularly interesting in the breakdown of syscalls above - but what _is_ notable is the number. There are more system calls with the redis test - and this test runs in under a quarter of the time of the nginx test. So at a very rough guess, an order of magnitude higher rate of syscalls/second with the redis test. (This isn't surprising: the redis test does 2-byte SADD operations as fast as it can, using a pre-established socket, while the nginx test does GETs for a 3K file).
+
+
+
+
+
+
 
 
 ## Environment
