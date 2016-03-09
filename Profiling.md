@@ -39,7 +39,19 @@ Profile of system calls for redis:
 
 Profile of system calls for nginx:
 
-
+```
+# Calls             Syscall             
+--------------------------------------------------------------------------------
+2935528             gettimeofday
+2879033             epoll_ctl
+1223131             close
+1217542             write
+1120296             recvfrom
+909506              epoll_wait
+906429              read
+803527              fcntl
+799420              connect
+```
 
 
 
