@@ -1,4 +1,4 @@
-This page documents some (very basic) profiling of digwatch that I did on 2016-03-07. 
+This page documents some basic profiling of digwatch that I did in the March 2016. 
 
 ## Methodology
 I used phoronix test suite to run some benchmarks. For a given benchmark, I did three runs:
