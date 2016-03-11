@@ -321,6 +321,8 @@ Description: Redis is an open-source data structure server.
 
 #### scap-open 
 
+Note: scap-open only uses 4-5% cpu (with redis-server and redis-benchmark each using ~95%) so why does it slow things down so much?
+
 ```
     pts/redis-1.0.0 [Test: LPOP]
     Average: 440146.12 
