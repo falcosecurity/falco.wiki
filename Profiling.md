@@ -169,6 +169,7 @@ Apache Benchmark 2.4.7:
 ### pts/nginx
 
 #### baseline
+```
 NGINX Benchmark 1.0.11:
     pts/nginx-1.1.0
     Test 1 of 1
@@ -186,9 +187,11 @@ NGINX Benchmark 1.0.11:
         14658.75
 
     Average: 14593.96 Requests Per Second
+```
 
 #### sysdig
 
+```
     pts/nginx-1.1.0
     Test 1 of 1
     Estimated Trial Run Count:    3
@@ -205,9 +208,9 @@ NGINX Benchmark 1.0.11:
         6647.52
 
     Average: 6667.00 Requests Per Second
-
+```
 #### digwatch
-
+```
 NGINX Benchmark 1.0.11:
     pts/nginx-1.1.0
     Test 1 of 1
@@ -225,7 +228,7 @@ NGINX Benchmark 1.0.11:
         6414.74
 
     Average: 6407.75 Requests Per Second
-
+```
 ### pts/sqlite
 
 Description: This is a simple benchmark of SQLite. At present this test profile just measures the time to perform a pre-defined number of insertions on an indexed database.
