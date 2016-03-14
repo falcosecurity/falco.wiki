@@ -71,7 +71,6 @@ I ran all these tests on a m3.large EC2 instance (2vCPU, 6.5 ECU, 7.5 GB RAM).
 
 ## Test results
 
-### pts/apache-1.6.1
 
 Description: This is a test of ab, which is the Apache benchmark program. This test profile measures how many requests per second a given system can sustain when carrying out 1,000,000 requests with 100 requests being carried out concurrently.
 
@@ -167,6 +166,10 @@ Apache Benchmark 2.4.7:
 
 
 ### pts/nginx
+
+
+Description: This is a test of ab, which is the Apache benchmark program. This test profile measures how many requests per second a given system can sustain when carrying out 500,000 requests with 100 requests being carried out concurrently.
+
 
 #### baseline
 ```
