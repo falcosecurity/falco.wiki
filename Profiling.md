@@ -99,6 +99,30 @@ NGINX Benchmark 1.0.11:
     Average: 14593.96 Requests Per Second
 ```
 
+#### scap-open
+
+```
+
+NGINX Benchmark 1.0.11:
+    pts/nginx-1.1.0
+    Test 1 of 1
+    Estimated Trial Run Count:    3
+    Estimated Time To Completion: 5 Minutes
+        Running Pre-Test Script @ 19:05:52
+        Started Run 1 @ 19:05:57
+        Started Run 2 @ 19:06:43
+        Started Run 3 @ 19:07:30  [Std. Dev: 0.38%]
+        Running Post-Test Script @ 19:08:14
+
+    Test Results:
+        11429.92
+        11405.57
+        11490.17
+
+    Average: 11441.89 Requests Per Second
+```
+
+
 #### sysdig
 
 ```
