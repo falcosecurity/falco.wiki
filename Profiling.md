@@ -107,18 +107,16 @@ NGINX Benchmark 1.0.11:
     Test 1 of 1
     Estimated Trial Run Count:    3
     Estimated Time To Completion: 5 Minutes
-        Running Pre-Test Script @ 22:09:07
-        Started Run 1 @ 22:09:15
-        Started Run 2 @ 22:10:05
-        Started Run 3 @ 22:10:55  [Std. Dev: 0.22%]
-        Running Post-Test Script @ 22:11:44
+        Running Pre-Test Script @ 18:55:45
+        Started Run 1 @ 18:55:50
+        Started Run 2 @ 18:57:19
+        Started Run 3 @ 18:58:48  [Std. Dev: 0.11%]
+        Running Post-Test Script @ 19:00:15
 
     Test Results:
-        10467.49
-        10446.62
-        10420.71
-
-    Average: 10444.94 Requests Per Second
+        5783.21
+        5770.98
+        5780.65
 ```
 
 #### sysdig -N
