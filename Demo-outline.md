@@ -20,7 +20,7 @@ Talk through:
 
 
 
-##### Three simple rules
+##### a) Three simple rules
 ```
 # Network traffic to/from standard utility
 (fd.typechar = 4 or fd.typechar = 6) and proc.name in (ls, mkdir, cat, less, ps)
@@ -32,7 +32,7 @@ evt.type = write and fd.directory in (/bin, /sbin, /usr/bin, /usr/sbin)
 container.id != host and proc.name = bash
 ```
 
-##### Macros
+##### b) Macros
 
 ```
 # Binary directories
@@ -51,7 +51,7 @@ evt.type = write and bin_dir
 container.id != host and proc.name = bash
 ```
 
-##### Output formats
+##### c) Output formats
 
 ```
 # Binary directories
@@ -70,7 +70,7 @@ evt.type = write and bin_dir | %evt.time: System binary modified (file '%fd.file
 container.id != host and proc.name = bash | %evt.time: Shell running in container (%proc.name, %container.id)
 ```
 
-### Output functions
+### d) Output functions
 
 ```
 # Binary directories
