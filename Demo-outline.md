@@ -1,8 +1,5 @@
 This is a first stab at a demo flow. Very basic starting point right now, but will grow and evolve over time.
 
-Setup:
-Ubuntu VM
-digwatch running with latest rules 
 
 Steps:
 
@@ -88,4 +85,52 @@ evt.type = write and bin_dir | %evt.time: System binary modified (file '%fd.file
 # Shell running in container
 container.id != host and proc.name = bash | %evt.time: Shell running in container (%proc.name, %container.id)
 ```
+
+##  Part 1: Demo
+
+Setup:
+Ubuntu VM
+digwatch running with base ruleset (https://github.com/draios/digwatch/blob/master/rules/base.txt)
+
+##### Failed ssh
+
+Steps:
+- Run digwatch in one terminal
+- In other ssh to host with bad login or password
+- Observe messages in digwatch output
+
+Talking points:
+- Other systems do this but by reading log files. This intercepts writes to `/dev/log`. Can't hide from this by clearing/diverting logs.
+- With an output script, we can do things like "conditionally alert on successful login that happens right after N failed logins"
+
+
+
+##### Modify system binary
+
+Now let's assume we have some breach in the system. Could come in via ssh, or exploiting a vuln in one of our services, etc. There are many bad things an attacker might do, one of fairly common one is installing custom binaries in place of standard system binaries.
+
+Steps:
+- _before demo_ `cp /usr/sbin/chroot /usr/sbin/chroot.org`
+- _before demo_ have a terminal with a user already logged in as root
+- run `echo "this is an exploit script" > /usr/sbin/chroot`
+- note digwatch output
+
+
+Talking points:
+- Of course we have a bunch of default rules that alert if anyone `sudo`s - we've bypassed that with a root login to take a look at what might happen if the attacker is already in.
+
+
+
+##### System binary connects to outside world
+
+Steps: 
+- _before demo_ compile the `client.c` code below and copy the executable to `/bin/cat`
+- _before demo_ have a terminal with a user already logged in
+- run `/bin/cat` (will connect to s3.amazon.com)
+- note digwatch output
+
+
+
+
+
 
