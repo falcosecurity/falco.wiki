@@ -6,14 +6,21 @@ digwatch running with latest rules
 
 Steps:
 
-##  Explain rules
+##  Part 1: Introduce rules
 
 The goal here is to provide a sense of what rules look like and what they allow. Depending on the audience and time, skip straight to the last example ("output functions").
-
 These can be shown in an text editor, or in a gist, ... whatever works.
 
+Talk through:
 
-### Three simple rules
+- the underlying event source and its generality
+- how existing HIDS tools typically provide various subsets of this, from different vantage points
+- the flexibility of built-in scripting for outputs
+
+
+
+
+##### Three simple rules
 ```
 # Network traffic to/from standard utility
 (fd.typechar = 4 or fd.typechar = 6) and proc.name in (ls, mkdir, cat, less, ps)
@@ -25,7 +32,7 @@ evt.type = write and fd.directory in (/bin, /sbin, /usr/bin, /usr/sbin)
 container.id != host and proc.name = bash
 ```
 
-### Macros
+##### Macros
 
 ```
 # Binary directories
@@ -44,7 +51,7 @@ evt.type = write and bin_dir
 container.id != host and proc.name = bash
 ```
 
-### Output formats
+##### Output formats
 
 ```
 # Binary directories
