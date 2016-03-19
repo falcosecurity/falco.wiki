@@ -19,10 +19,13 @@ Talk through:
 
 ##### a) Three simple rules
 ```
-# Network traffic to/from standard utility
+# Network traffic to/from standard system utilities 
+# These utils never communicate on the network - if they do, that is a strong indication 
+# that something is wrong (rootkit?)
+# Note that the full rule lists all ~150 binaries from coreutils; this example only has a few.
 (fd.typechar = 4 or fd.typechar = 6) and proc.name in (ls, mkdir, cat, less, ps)
 
-# System binary is modified
+# System binary is modified or new file is written to standard binary dirs
 evt.type = write and fd.directory in (/bin, /sbin, /usr/bin, /usr/sbin)
 
 # Shell running in container
@@ -67,7 +70,7 @@ evt.type = write and bin_dir | %evt.time: System binary modified (file '%fd.file
 container.id != host and proc.name = bash | %evt.time: Shell running in container (%proc.name, %container.id)
 ```
 
-### d) Output functions
+##### d) Output functions
 
 ```
 # Binary directories
