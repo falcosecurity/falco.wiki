@@ -82,7 +82,7 @@ digwatch running with base ruleset (https://github.com/draios/digwatch/blob/mast
 Now let's assume we have some breach in the system. Could come in via ssh, or exploiting a vuln in one of our services, etc. There are many bad things an attacker might do, one of fairly common one is installing custom binaries in place of standard system binaries.
 
 Steps:
-- _before demo_ `cp /usr/sbin/chroot /usr/sbin/chroot.org`
+- _before demo_ `cp /usr/sbin/chroot /usr/sbin/chroot.orig`
 - _before demo_ have a terminal with a user already logged in as root
 - run `echo "this is an exploit script" > /usr/sbin/chroot`
 - note digwatch output
