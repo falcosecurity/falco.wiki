@@ -77,19 +77,6 @@ Setup:
 Ubuntu VM
 digwatch running with base ruleset (https://github.com/draios/digwatch/blob/master/rules/digwatch.conf)
 
-##### Failed ssh
-
-Steps:
-- Run digwatch in one terminal
-- In other ssh to host with bad login or password
-- Observe messages in digwatch output
-
-Talking points:
-- Other systems do this but by reading log files. This intercepts writes to `/dev/log`. Can't hide from this by clearing/diverting logs.
-- With an output script, we can do things like "conditionally alert on successful login that happens right after N failed logins"
-
-
-
 ##### Modify system binary
 
 Now let's assume we have some breach in the system. Could come in via ssh, or exploiting a vuln in one of our services, etc. There are many bad things an attacker might do, one of fairly common one is installing custom binaries in place of standard system binaries.
@@ -114,6 +101,16 @@ Steps:
 - run `/bin/cat` (will connect to s3.amazon.com)
 - note digwatch output
 
+##### Failed ssh
+
+Steps:
+- Run digwatch in one terminal
+- In other ssh to host with bad login or password
+- Observe messages in digwatch output
+
+Talking points:
+- Other systems do this but by reading log files. This intercepts writes to `/dev/log`. Can't hide from this by clearing/diverting logs.
+- With an output script, we can do things like "conditionally alert on successful login that happens right after N failed logins"
 
 
 
