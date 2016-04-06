@@ -71,7 +71,7 @@ container.id != host and proc.name = bash | %evt.time: Shell running in containe
 ```
 
 
-##  Part 1: Demo
+##  Part 2: Demo
 
 Setup:
 Ubuntu VM
