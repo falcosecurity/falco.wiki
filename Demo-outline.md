@@ -101,6 +101,9 @@ Steps:
 - run `/bin/cat` (will connect to s3.amazon.com)
 - note digwatch output
 
+Talking points:
+- Simple example but demonstrates the importance of being able to look at things "from inside the host". Specifically here, connecting to s3.amazon.com in and of itself is in many cases completely legit. If we were looking just at network traffic it would be really hard to tell that this is bad. But by adding the process name to the mix, everything changes.
+
 ##### Failed ssh
 
 Steps:
