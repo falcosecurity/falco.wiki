@@ -75,7 +75,7 @@ container.id != host and proc.name = bash | %evt.time: Shell running in containe
 
 Setup:
 Ubuntu VM
-digwatch running with base ruleset (https://github.com/draios/digwatch/blob/master/rules/base.txt)
+digwatch running with base ruleset (https://github.com/draios/digwatch/blob/master/rules/digwatch.conf)
 
 ##### Failed ssh
 
