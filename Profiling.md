@@ -125,23 +125,23 @@ NGINX Benchmark 1.0.11:
 
 #### digwatch
 ```
+
 NGINX Benchmark 1.0.11:
     pts/nginx-1.1.0
     Test 1 of 1
     Estimated Trial Run Count:    3
-    Estimated Time To Completion: 5 Minutes
-        Running Pre-Test Script @ 19:10:42
-        Started Run 1 @ 19:10:47
-        Started Run 2 @ 19:12:07
-        Started Run 3 @ 19:13:28  [Std. Dev: 0.09%]
-        Running Post-Test Script @ 19:14:47
+    Estimated Time To Completion: 4 Minutes
+        Running Pre-Test Script @ 03:35:39
+        Started Run 1 @ 03:35:44
+        Started Run 2 @ 03:36:58
+        Started Run 3 @ 03:38:12  [Std. Dev: 0.64%]
+        Running Post-Test Script @ 03:39:25
 
     Test Results:
-        6404.28
-        6404.23
-        6414.74
+        6977.67
+        6986.85
+        6905.94
 
-    Average: 6407.75 Requests Per Second
+    Average: 6956.82 Requests Per Second
 ```
-
 
