@@ -19,28 +19,8 @@ For the redis benchmark, digwatch _does_ show a significant degradation compared
 So I tried running digwatch in a variety of ways with a subset of rules, and found there was basically a linear improvement as I removed more and more rules. There wasn't any single rule that explained the dropoff. Removing the first chunk of rules (the first two-thirds) made no difference. Then after that, each removed rule increased performance by order of 5-10%, until the sysdig performance was reached. This corresponds to the digwatch CPU going from 100% flatline down to the 30%-50% level.
 
 
-
-Profile of system calls for redis:
-(about 5m events per second per cpu from looking at the kernel docs with insmod verbose=1).
-
-```
-# Calls             Syscall             
---------------------------------------------------------------------------------
-11609310            gettimeofday
-1156646             epoll_ctl
-352074              read
-350443              write
-332975              epoll_wait
-7274                rt_sigprocmask
-7236                clock_gettime
-3621                select
-2232                setrlimit
-1908                procinfo
-```
-
-
 Profile of system calls for nginx:
-(about 10-15m events per second per cpu from looking at the kernel docs with insmod verbose=1).
+(about 1-1.5m events per second per cpu from looking at the kernel docs with insmod verbose=1).
 
 
 
