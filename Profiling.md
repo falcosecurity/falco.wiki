@@ -3,7 +3,7 @@ This page documents some basic profiling of digwatch that I did in the March 201
 ## Methodology
 I used phoronix test suite to run some benchmarks. For a given benchmark, I did three runs:
 - Baseline: only the test suite running
-- Sysdig: `sysdig proc.pid=0` while test suite runs
+- Sysdig: `sysdig -N proc.pid=0` while test suite runs
 - Digwatch: `digwatch` runs with a reasonable size ruleset. most events do *not* match the ruleset, which means that most of the digwatch-compiled filter will be evaluated for most events. 
 
 The full ruleset is [here](https://github.com/draios/digwatch/blob/972c84707fd7a786214cc0fbb4a8b753a0488ebb/rules/base.txt). It comprises 18 rules. Many of these rules just have a few expressions, but some are very long. In particular, one rule uses `system_binaries`, which expands to something like `proc.name in (truncate, sha1sum, numfmt, fmt, fold, uniq,...`, enumerating over one hundred names. The full rule is `fd.sockfamily = ip and system_binaries`, which means that for every network read/write event, a comparison of the process name will be made against this list of 100+ names.
