@@ -122,27 +122,6 @@ NGINX Benchmark 1.0.11:
     Average: 11441.89 Requests Per Second
 ```
 
-
-#### sysdig
-
-```
-NGINX Benchmark 1.0.11:
-    pts/nginx-1.1.0
-    Test 1 of 1
-    Estimated Trial Run Count:    3
-    Estimated Time To Completion: 5 Minutes
-        Running Pre-Test Script @ 18:55:45
-        Started Run 1 @ 18:55:50
-        Started Run 2 @ 18:57:19
-        Started Run 3 @ 18:58:48  [Std. Dev: 0.11%]
-        Running Post-Test Script @ 19:00:15
-
-    Test Results:
-        5783.21
-        5770.98
-        5780.65
-```
-
 #### sysdig -N
 
 ```
