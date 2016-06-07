@@ -1,0 +1,64 @@
+# Falco Alerts
+
+Falco can send alerts to one or more channels:
+
+* Standard Output
+* A file
+* Syslog
+
+The channels are configured via the falco configuration file `falco.yaml`. See the [Falco Configuration](Falco Configuration) page for more details. Here are details on each of those channels.
+
+## Standard Output
+
+When configured to send alerts via standard output, a line is printed for each alert. Here's an example:
+
+```
+10:20:05.408091526: Warning Sensitive file opened for reading by non-trusted program (user=root command=cat /etc/shadow file=/etc/shadow)
+```
+When run in the background via the `-d/--daemon` command line option, standard output output is discarded.
+
+## File Output
+
+When configured to send alerts to a file, a message is written to the file for each alert. The format is identical to the Standard Output format.
+
+For each alert, the file is opened for appending, the single alert is written, and the file is closed. The file is not rotated or truncated.
+
+## Syslog Output
+
+When configured to send alerts to syslog, a syslog message is sent for each alert. The actual format depends on your syslog daemon, but here's an example:
+
+```
+Jun  7 10:20:05 ubuntu falco: Sensitive file opened for reading by non-trusted program (user=root command=cat /etc/shadow file=/etc/shadow)
+```
+
+Syslog messages are sent with a facility of LOG_USER. The rule's priority is used as the priority of the syslog message.
+
+## JSON Output
+
+For all output channels, you can switch to JSON output either in the configuration file or on the command line. For each alert, falco will print a JSON object, on a single line, containing the following properties:
+
+* `time`: the time of the alert, in ISO8601 format.
+* `rule`: the rule that resulted in the alert.
+* `priority`: the priority of the rule that generated the alert.
+* `output`: the formatted output string for the alert.
+
+Here's an example:
+
+```
+{"output":"16:47:44.080226697: Warning Sensitive file opened for reading by non-trusted program (user=root command=cat /etc/shadow file=/etc/shadow)","priority":"Warning","rule":"read_sensitive_file_untrusted","time":"2016-06-06T23:47:44.080226697Z"}
+```
+
+Here's the same output, pretty-printed:
+
+```
+{
+    "output": "16:47:44.080226697: Warning Sensitive file opened for reading by non-trusted program (user=root command=cat /etc/shadow file=/etc/shadow)",
+    "priority": "Warning",
+    "rule": "read_sensitive_file_untrusted",
+    "time": "2016-06-06T23:47:44.080226697Z"
+}
+```
+
+
+
+

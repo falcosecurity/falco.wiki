@@ -1,0 +1,58 @@
+# Rules
+
+_Call for contributions: If you come up with additional rules which you'd like to see in the core repository - PR welcome!_
+
+A falco rules file is a [YAML](http://www.yaml.org/start.html) file containing two kinds of elements: *rules* and *macros*. Rules consiste of a *condition* under which an alert should be generated and a *output string* to send with the alert.
+
+Macros are simply rule condition snippets that can be re-used inside rules and other macros, providing a way to factor out and name common patterns.
+
+## Rules
+
+A Rule is a node containing the following keys:
+
+* _rule_: a short unique name for the rule
+* _desc_: a longer description of what the rule detects
+* _output_ and _priority_: The output format specifies the message that should be output if a matching event occurs, and follows the Sysdig [output format syntax](http://www.sysdig.org/wiki/sysdig-user-guide/#output-formatting). The priority is a case-insensitive representation of severity and should be one of "emergency", "alert", "critical", "error", "warning", "notice", "informational", or "debug".
+
+## Conditions
+
+The key part of a rule is the _condition_ field. A condition is simply a boolean predicate on sysdig events.
+Conditions are expressed using the Sysdig [filter syntax](http://www.sysdig.org/wiki/sysdig-user-guide/#filtering). Any Sysdig filter is a valid falco condition (with the caveat of certain excluded system calls, discussed below). In addition, falco conditions can contain macro terms--this capability is not present in Sysdig syntax.
+
+Here's an example of a condition that alerts whenever a bash shell is run inside a container:
+
+`container.id != host and proc.name = bash`
+
+The first clause checks that the event happened in a container (sysdig events have a `container` field that is equal to "host" if the event happened on a regular host). The second clause checks that the process name is `bash`. Note that this condition does not even include a clause with system call! It only uses event metadata. As such, if a bash shell does start up in a container, falco will output events for every syscall that is done by that shell.
+
+_Tip: If you're new to sysdig and unsure what fields are available, run `sysdig -l` to see the list of supported fields._
+
+A complete rule using the above condition might be:
+
+```yaml
+- rule: shell_in_container
+  desc: notice shell activity within a container
+  condition: container.id != host and proc.name = bash
+  output: "shell in a container (user=%user.name container_id=%container.id container_name=%container.name shell=%proc.name parent=%proc.pname cmdline=%proc.cmdline)
+  priority: WARNING
+```
+
+## Macros
+
+As noted above, macros provide a way to define common sub-portions of rules in a reusable way. As a very simple example, if we had many rules for events happening in containers, we might to define a `in_container` macro:
+
+```yaml
+- macro: in_container
+  condition: container.id != host
+```
+
+With this macro defined, we can then rewrite the above rule's condition as `in_container and proc.name = bash`.
+
+For many more examples of rules and macros, please take a look `rules/falco_rules.yaml`.
+
+## Ignored system calls
+
+For performance reasons, some system calls are currently discarded before falco processing. The current list is:
+`clock_getres,clock_gettime,clock_nanosleep,clock_settime,close,epoll_create,epoll_create1,epoll_ctl,epoll_pwait,epoll_wait,eventfd,fcntl,fcntl64,fstat,fstat64,fstatat64,fstatfs,fstatfs64,futex,getitimer,gettimeofday,ioprio_get,ioprio_set,llseek,lseek,lstat,lstat64,mmap,mmap2,munmap,nanosleep,poll,ppoll,pread64,preadv,procinfo,pselect6,pwrite64,pwritev,read,readv,recv,recvfrom,recvmmsg,recvmsg,sched_yield,select,send,sendfile,sendfile64,sendmmsg,sendmsg,sendto,setitimer,settimeofday,shutdown,splice,stat,stat64,statfs,statfs64,switch,tee,timer_create,timer_delete,timerfd_create,timerfd_gettime,timerfd_settime,timer_getoverrun,timer_gettime,timer_settime,wait4,write,writev`
+
+
