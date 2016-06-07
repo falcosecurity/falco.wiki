@@ -33,9 +33,3 @@ curl -s https://s3.amazonaws.com/download.draios.com/stable/install-falco | bash
 sysdig-probe-loader
 ```
 
-
-
-## Building and running falco locally from source
-Building falco requires having `cmake` and `g++` installed.
-
-

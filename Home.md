@@ -17,7 +17,7 @@ On this wiki, you can find information about sysdig falco. If this is your first
 * [Falco Alerts](Falco Alerts): Describing the alert channels
 * [Falco Examples](Falco Examples): Examples of what falco can detect
 * Helpful blog posts
-** [Introducing Falco](https://sysdig.com/blog/sysdig-falco/)
+    * [Introducing Falco](https://sysdig.com/blog/sysdig-falco/)
 
 ####Releases
 * [List of falco releases](https://github.com/draios/falco/releases)

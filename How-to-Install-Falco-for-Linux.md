@@ -17,7 +17,7 @@ curl -s -o /etc/yum.repos.d/draios.repo http://download.draios.com/stable/rpm/dr
 ```
 - Install the EPEL repository
 
-Note: The following command is required only if DKMS is not available in the distribution. You can verify if DKMS is available with yum list dkms
+Note: The following command is required only if DKMS is not available in the distribution. You can verify if DKMS is available with `yum list dkms`. If required, install using:
 
 `rpm -i http://mirror.us.leaseweb.net/epel/6/i386/epel-release-6-8.noarch.rpm`
 
@@ -46,7 +46,7 @@ apt-get update
 
 - Install kernel headers
 
-Warning: The following command might not work with any kernel. Make sure to customize the name of the package properly
+Warning: The following command might not work with any kernel. Make sure to customize the name of the package properly.
 
 `apt-get -y install linux-headers-$(uname -r)`
 

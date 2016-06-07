@@ -1,5 +1,7 @@
 # Building falco from source
 
+Building falco requires having `cmake` and `g++` installed.
+
 ## Check out source code
 
 Clone this repo in a directory that also contains the sysdig source repo. The result should be something like:

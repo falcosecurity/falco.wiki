@@ -15,7 +15,7 @@ When configured to send alerts via standard output, a line is printed for each a
 ```
 10:20:05.408091526: Warning Sensitive file opened for reading by non-trusted program (user=root command=cat /etc/shadow file=/etc/shadow)
 ```
-When run in the background via the `-d/--daemon` command line option, standard output output is discarded.
+When run in the background via the `-d/--daemon` command line option, standard output messages are discarded.
 
 ## File Output
 
