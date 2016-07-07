@@ -20,7 +20,7 @@ Usage: falco [options]
 
 Options:
  -h, --help                    Print this page
- -c                            Configuration file (default /mnt/sf_mstemm/work/src/falco/falco.yaml, /etc/falco.yaml)
+ -c                            Configuration file (default ./falco.yaml, /etc/falco.yaml)
  -o, --option <key>=<val>      Set the value of option <key> to <val>. Overrides values in configuration file.
                                <key> can be a two-part <key>.<subkey>
  -d, --daemon                  Run as a daemon
