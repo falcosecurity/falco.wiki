@@ -15,12 +15,11 @@ Falco is intended to be run as a service. But for experimentation and designing/
 If you'd like to run falco by hand, here's the full usage description for falco:
 
 ```
-$ ./userspace/falco/falco --help
 Usage: falco [options]
 
 Options:
  -h, --help                    Print this page
- -c                            Configuration file (default ./falco.yaml, /etc/falco.yaml)
+ -c                            Configuration file (default /mnt/sf_mstemm/work/src/falco.dev/falco/falco.yaml, /etc/falco.yaml)
  -o, --option <key>=<val>      Set the value of option <key> to <val>. Overrides values in configuration file.
                                <key> can be a two-part <key>.<subkey>
  -d, --daemon                  Run as a daemon
@@ -29,6 +28,8 @@ Options:
  -r <rules_file>               Rules file (defaults to value set in configuration file, or /etc/falco_rules.yaml).
  -L                            Show the name and description of all rules and exit.
  -l <rule>                     Show the name and description of the rule with name <rule> and exit.
+ -v                            Verbose output.
+ -A                            Monitor all events, including those with EF_DROP_FALCO flag.
 ```
 
 
