@@ -18,6 +18,7 @@ On this wiki, you can find information about sysdig falco. If this is your first
 * [Falco Examples](Falco Examples): Examples of what falco can detect
 * Helpful blog posts
     * [Introducing Falco](https://sysdig.com/blog/sysdig-falco/)
+    * [Friends don't let friends curl | bash](https://sysdig.com/blog/friends-dont-let-friends-curl-bash/)
 
 ####Releases
 * [List of falco releases](https://github.com/draios/falco/releases)
