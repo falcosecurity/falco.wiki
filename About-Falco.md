@@ -40,6 +40,7 @@ When Falco detects suspicious behavior, it sends alerts via one or more of the f
 * Writing to standard error
 * Writing to a file
 * Writing to syslog
+* Pipe to a spawned program. A common use of this output type would be to send an email for every falco notification.
 
 More details on these alerts are described [here](Falco Alerts).
 
