@@ -5,6 +5,7 @@ Falco can send alerts to one or more channels:
 * Standard Output
 * A file
 * Syslog
+* A spawned program
 
 The channels are configured via the falco configuration file `falco.yaml`. See the [Falco Configuration](Falco Configuration) page for more details. Here are details on each of those channels.
 
@@ -32,6 +33,18 @@ Jun  7 10:20:05 ubuntu falco: Sensitive file opened for reading by non-trusted p
 ```
 
 Syslog messages are sent with a facility of LOG_USER. The rule's priority is used as the priority of the syslog message.
+
+## Program Output
+
+When configured to send alerts to a program, for each alert the program is started and written to it's standard input. For example, given a `falco.yaml` configuration of:
+
+```
+program_output:
+  enabled: true
+  program: mail -s "Falco Notification" someone@example.com
+```
+
+For each alert, falco will run the program `mail -s ...` and write the alert to the program.
 
 ## JSON Output
 
