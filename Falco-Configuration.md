@@ -30,7 +30,6 @@ a list containing these sub-keys:
 
 * `enabled: [true|false]`: if true, falco alerts will be sent via syslog
 
-
 ####`file_output`
 
 a list containing these sub-keys:
@@ -44,4 +43,13 @@ a list containing these sub-keys:
 a list containing thse sub-keys:
 
 * `enabled: [true|false]`: if true, falco alerts will be sent to standard output
+
+####`program_output`
+
+a list containing these sub-keys:
+
+* `enabled: [true|false]`: if true, falco alerts will be sent to a program
+* `program: <program>`: the program to run for each alert. This is started via a shell, so you can specify a command pipeline to allow for additional formatting.
+
+
 
