@@ -40,7 +40,8 @@ Options:
 This program is packaged in a [docker image](https://hub.docker.com/r/sysdig/falco-event-generator/) at docker hub. You can run it via the following:
 
 ```
-docker run sysdig/falco-event-generator
+docker pull sysdig/falco-event-generator
+docker run -it --name falco-event-generator sysdig/falco-event-generator
 ```
 
 It's highly recommended to run the program within docker, as it modifies files and directories below `/bin`, `/etc`, `/dev`, etc.
