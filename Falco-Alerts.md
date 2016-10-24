@@ -46,6 +46,19 @@ program_output:
 
 For each alert, falco will run the program `mail -s ...` and write the alert to the program. The program is run via a shell, so it's possible to specify a command pipeline if you wish to add additional formatting.
 
+### Program Output Example: Posting to a Slack Incoming Webhook
+
+If you'd like to send falco notifications to a slack channel, here's the required configuration to massage the JSON output to a form required for the slack webhook endpoint:
+
+```
+# Whether to output events in json or text
+json_output: true
+…
+program_output:
+  enabled: true
+  program: "jq '{text: .output}' | curl -d @- -X POST https://hooks.slack.com/services/XXX”
+```
+
 ## JSON Output
 
 For all output channels, you can switch to JSON output either in the configuration file or on the command line. For each alert, falco will print a JSON object, on a single line, containing the following properties:
