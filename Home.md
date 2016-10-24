@@ -16,7 +16,7 @@ On this wiki, you can find information about sysdig falco. If this is your first
 * [Falco Rules](Falco Rules): Describing the falco rule format
 * [Falco Configuration](Falco Configuration): How to configure falco
 * [Falco Alerts](Falco Alerts): Describing the alert channels
-* [Falco Formatting for Containers and Orchestration]: Describing output formatting and how it relates to containers/orchestration.
+* [Falco Formatting for Containers and Orchestration](Falco Formatting for Containers and Orchestration): Describing output formatting and how it relates to containers/orchestration.
 * [Falco Examples](Falco Examples): Examples of what falco can detect
 * Helpful blog posts
     * [Introducing Falco](https://sysdig.com/blog/sysdig-falco/)
