@@ -22,6 +22,7 @@ On this wiki, you can find information about sysdig falco. If this is your first
     * [Introducing Falco](https://sysdig.com/blog/sysdig-falco/)
     * [Friends don't let friends curl | bash](https://sysdig.com/blog/friends-dont-let-friends-curl-bash/)
     * [Sending little bobby tables to detention](https://sysdig.com/blog/sending-little-bobby-tables-detention/)
+    * [SELinux, Seccomp, Falco, and You: A Technical Discussion](https://sysdig.com/blog/selinux-seccomp-falco-technical-discussion/)]
 
 ####Releases
 * [List of falco releases](https://github.com/draios/falco/releases)
