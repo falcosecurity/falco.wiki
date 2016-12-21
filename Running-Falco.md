@@ -23,7 +23,7 @@ Usage: falco [options]
 
 Options:
  -h, --help                    Print this page
- -c                            Configuration file (default /mnt/sf_mstemm/work/src/falco/falco.yaml, /etc/falco.yaml)
+ -c                            Configuration file (default <source dir>/falco.yaml, /etc/falco.yaml)
  -A                            Monitor all events, including those with EF_DROP_FALCO flag.
  -d, --daemon                  Run as a daemon
  -D <pattern>                  Disable any rules matching the regex <pattern>. Can be specified multiple times.
@@ -65,6 +65,8 @@ Options:
  -P, --pidfile <pid_file>      When run as a daemon, write pid to specified file
  -r <rules_file>               Rules file (defaults to value set in configuration file, or /etc/falco_rules.yaml).
                                Can be specified multiple times to read from multiple files.
+ -s <stats_file>               If specified, write statistics related to falco's reading/processing of events
+                               to this file. (Only useful in live mode).
  -v                            Verbose output.
 ```
 
