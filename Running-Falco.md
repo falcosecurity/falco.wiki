@@ -12,7 +12,7 @@ Falco is intended to be run as a service. But for experimentation and designing/
 
 By default, starting the container will attempt to load and/or build the sysdig kernel module. If you already know the kernel module is loaded and want to skip this step, you can set the environment variable SYSDIG_SKIP_LOAD to 1, for example:
 
-`docker run ... -e SYSDIG_SKIP_LOAD=1 ... sysdig/falco`.
+`docker run ... -e SYSDIG_SKIP_LOAD=1 ... sysdig/falco`
 
 ## Running falco manually
 
