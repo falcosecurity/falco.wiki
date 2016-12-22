@@ -27,6 +27,19 @@ if true, log messages describing falco's activity will be logged to syslog.
 
 Minimum log level to include in logs. Note: these levels are separate from the priority field of rules. This refers only to the log level of falco's internal logging.
 
+####`outputs`
+
+a list containing these sub-keys:
+
+* `rate: <notifications/second>`
+* `outputs: max_burst: <number of messages>`
+
+A throttling mechanism implemented as a token bucket limits the rate of falco notifications. This throttling is controlled by the `rate` and `max_burst` options. 
+
+`rate` is the number of tokens (i.e. right to send a notification) gained per second, and defaults to 1. `max_burst` is the maximum number of tokens outstanding, and defaults to 1000.
+
+With these defaults, falco could send up to 1000 notifications after an initial quiet period, and then up to 1 notification per second afterward. It would gain the full burst back after 1000 seconds of no activity.
+
 ####`syslog_output`
 
 a list containing these sub-keys:
