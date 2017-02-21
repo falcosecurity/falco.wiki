@@ -113,7 +113,7 @@ Falco, like sysdig, supports quoting using `"` to capture these special characte
 ```yaml
 - rule: Any Open Activity by Systemd
   desc: Detects all open events by systemd.
-  condition: evt.type=open and evt.dir=> and proc.name="(systemd)" or proc.name=systemd
+  condition: evt.type=open and proc.name="(systemd)" or proc.name=systemd
   output: "File opened by systemd (user=%user.name command=%proc.cmdline file=%fd.name)"
   priority: WARNING
 ```
@@ -124,9 +124,9 @@ When including items in lists, you also need to ensure the double quotes are not
 - list: systemd_procs
   items: [systemd, '"(systemd)"']
 
-- rule: Any Sleep Activity by Systemd
-  desc: Detects all procexit events by systemd.
-  condition: evt.type=open and evt.dir=< and proc.name in (systemd_procs)
+- rule: Any Open Activity by Systemd
+  desc: Detects all open events by systemd.
+  condition: evt.type=open and proc.name in (systemd_procs)
   output: "File opened by systemd (user=%user.name command=%proc.cmdline file=%fd.name)"
   priority: WARNING
 ```
