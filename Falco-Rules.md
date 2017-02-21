@@ -104,6 +104,33 @@ evt.type!=execve
      replacing negative matches with positive matches if possible.
 ```
 
+## Escaping Special Characters
+
+In some cases, rules may need to contain special characters like '(', spaces, etc. For example, you may need to look for a `proc.name` of `(systemd)`, including the surrounding parentheses.
+
+Falco, like sysdig, supports quoting using `"` to capture these special characters. Here's an example:
+
+```
+- rule: Any Open Activity by Systemd
+  desc: Detects all open events by systemd.
+  condition: evt.type=open and evt.dir=> and proc.name="(systemd)" or proc.name=systemd
+  output: "File opened by systemd (user=%user.name command=%proc.cmdline file=%fd.name)"
+  priority: WARNING
+```
+
+When including items in lists, you also need to ensure the double quotes are not interpreted at the yaml document level, so you should surround the quoted string with single quotes. Here's an example:
+
+```
+- list: systemd_procs
+  items: [systemd, '"(systemd)"']
+
+- rule: Any Sleep Activity by Systemd
+  desc: Detects all procexit events by systemd.
+  condition: evt.type=open and evt.dir=< and proc.name in (systemd_procs)
+  output: "File opened by systemd (user=%user.name command=%proc.cmdline file=%fd.name)"
+  priority: WARNING
+```
+
 ## Ignored system calls
 
 For performance reasons, some system calls are currently discarded before falco processing. The current list is:
