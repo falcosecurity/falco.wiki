@@ -110,7 +110,7 @@ In some cases, rules may need to contain special characters like '(', spaces, et
 
 Falco, like sysdig, supports quoting using `"` to capture these special characters. Here's an example:
 
-```
+```yaml
 - rule: Any Open Activity by Systemd
   desc: Detects all open events by systemd.
   condition: evt.type=open and evt.dir=> and proc.name="(systemd)" or proc.name=systemd
@@ -120,7 +120,7 @@ Falco, like sysdig, supports quoting using `"` to capture these special characte
 
 When including items in lists, you also need to ensure the double quotes are not interpreted at the yaml document level, so you should surround the quoted string with single quotes. Here's an example:
 
-```
+```yaml
 - list: systemd_procs
   items: [systemd, '"(systemd)"']
 
