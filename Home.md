@@ -28,11 +28,11 @@ On this wiki, you can find information about sysdig falco. If this is your first
 * [List of falco releases](https://github.com/draios/falco/releases)
 
 ####Coding Conventions
-* [Sysdig User Level Coding Conventions] (https://github.com/draios/sysdig/blob/master/coding_conventions.md): Falco uses the same coding conventions as sysdig.
+* [Sysdig User Level Coding Conventions](https://github.com/draios/sysdig/blob/master/coding_conventions.md): Falco uses the same coding conventions as sysdig.
 
 **Support / Join the Community**
 
-* For support using falco, please see the documentation below or contact the [official mailing list] (https://groups.google.com/forum/#!forum/falco).
+* For support using falco, please see the documentation below or contact the [official mailing list](https://groups.google.com/forum/#!forum/falco).
 * Follow us on [Twitter](https://twitter.com/sysdig) for general falco and sysdig news.
 * This is our [blog](https://sysdig.com/blog/), where you can find the latest [falco](https://sysdig.com/blog/tag/falco/) posts.
 * Join our [Public Slack](https://slack.sysdig.com) channel #falco for falco announcements and discussions.
