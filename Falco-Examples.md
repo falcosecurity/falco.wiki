@@ -4,7 +4,7 @@ Here are some examples of the types of behavior falco can detect.
 
 For a more comprehnsive set of examples, see the full rules file at `falco_rules.yaml`.
 
-##A shell is run in a container
+## A shell is run in a container
 
 ```yaml
 - macro: container
@@ -20,7 +20,7 @@ For a more comprehnsive set of examples, see the full rules file at `falco_rules
   priority: WARNING
 ```
 
-##Unexpected outbound Elasticsearch connection
+## Unexpected outbound Elasticsearch connection
 
 ```yaml
 - macro: outbound
@@ -36,7 +36,7 @@ For a more comprehnsive set of examples, see the full rules file at `falco_rules
   priority: WARNING
 ```
 
-##Write to directory holding system binaries
+## Write to directory holding system binaries
 
 ```yaml
 - macro: open_write
@@ -61,7 +61,7 @@ For a more comprehnsive set of examples, see the full rules file at `falco_rules
   priority: WARNING
 ```
 
-##Non-authorized container namespace change
+## Non-authorized container namespace change
 
 ```yaml
 - rule: change_thread_namespace
@@ -71,7 +71,7 @@ For a more comprehnsive set of examples, see the full rules file at `falco_rules
   priority: WARNING
 ```
 
-##Non-device files written in /dev (some rootkits do this)
+## Non-device files written in /dev (some rootkits do this)
 
 ```yaml
 - rule: create_files_below_dev
@@ -81,7 +81,7 @@ For a more comprehnsive set of examples, see the full rules file at `falco_rules
   priority: WARNING
 ```
 
-##Process other than skype/webex tries to access camera
+## Process other than skype/webex tries to access camera
 
 ```yaml
 - rule: access_camera
