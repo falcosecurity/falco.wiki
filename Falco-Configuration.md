@@ -19,7 +19,7 @@ whether to use JSON output for alert messages.
 
 if true, log messages describing falco's activity will be logged to stderr. Note these are *not* alert messages--these are log messages for falco itself.
 
-####`log_syslog: [true|false]`
+#### `log_syslog: [true|false]`
 
 if true, log messages describing falco's activity will be logged to syslog.
 
