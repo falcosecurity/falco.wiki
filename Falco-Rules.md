@@ -18,7 +18,8 @@ A Rule is a node containing the following keys:
 * _condition_: a filtering expression that is applied against events to see if they match the rule.
 * _desc_: a longer description of what the rule detects
 * _output_ and _priority_: The output format specifies the message that should be output if a matching event occurs, and follows the Sysdig [output format syntax](http://www.sysdig.org/wiki/sysdig-user-guide/#output-formatting). The priority is a case-insensitive representation of severity and should be one of "emergency", "alert", "critical", "error", "warning", "notice", "informational", or "debug".
-* (optional) enabled: can be either `true` or `false`. If `enabled=false`, a rule will not be loaded nor will it be matched against any events. The default for `enabled` is `true`.
+* (optional) _enabled_: can be either `true` or `false`. If `enabled=false`, a rule will not be loaded nor will it be matched against any events. The default for `enabled` is `true`.
+* (optional) _tags_: a list of tags applied to the rule. More on this below. 
 
 ## Conditions
 
@@ -80,6 +81,43 @@ Here's an example:
 ```
 
 Referring to a list inserts the list items in the macro, rule, or list. Note that lists can contain other lists.
+
+## Rule Tags
+
+As of 0.6.0, rules have an optional set of _tags_ that are used to categorize the ruleset into groups of related rules. Here's an example:
+
+``` 
+- rule: File Open by Privileged Container
+  desc: Any open by a privileged container. Exceptions are made for known trusted images.
+  condition: (open_read or open_write) and container and container.privileged=true and not trusted_containers
+  output: File opened for read/write by privileged container (user=%user.name command=%proc.cmdline %container.info file=%fd.name)
+  priority: WARNING
+  tags: [container, cis]
+```
+
+In this case, the rule "File Open by Privileged Container" has been given the tags "container" and "cis". If the tags key is not present for a given rule or the list is empty, a rule has no tags.
+
+Here's how you can use tags:
+
+* You can use the `-T <tag>` argument to disable rules having a given tag. `-T` can be specified multiple times. For example, to skip all rules with the "filesystem" and "cis" tags you would run falco with `falco -T filesystem -T cis ...`. `-T` can not be specified with `-t`.
+* You can use the `-t <tag>` argument to *only* run those rules having a given tag. `-t` can be specified multiple times. For example, to only run those rules with the "filesystem" and "cis" tags, you would run falco with `falco -t filesystem -t cis ...`. `-t` can not be specified with `-T` or `-D <pattern>` (disable rules by rule name regex).
+
+### Tags for Current Falco Ruleset
+
+We've also gone through the default ruleset and tagged all the rules with an initial set of tags. Here are the tags we've used:
+
+* filesystem: the rule relates to reading/writing files
+* sofware_mgmt: the rule relates to any software/package management tool like rpm, dpkg, etc.
+* process: the rule relates to starting a new process or changing the state of a current process.
+* database: the rule relates to databases
+* host: the rule *only* works outside of containers
+* shell: the rule specifically relates to starting shells
+* container: the rule *only* works inside containers
+* cis: the rule is related to the CIS Docker benchmark.
+* users: the rule relates to management of users or changing the identity of a running process.
+* network: the rule relates to network activity
+
+Rules can have multiple tags if they relate to multiple of the above. Every rule in the falco ruleset currently has at least one tag.
 
 ## Rule Condition Best Practices
 
