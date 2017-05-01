@@ -7,7 +7,7 @@ On this wiki, you can find information about sysdig falco. If this is your first
 
 #### Setup
 * [Install Falco (Linux)](How-to-Install-Falco-for-Linux)
-* [Install Falco (Containers)](How-to-Install-Falco-using-Containers)
+* [Install Falco (Containers)](How-to-Install-Falco-using-Containers-and-or-Orchestration)
 * Details on Falco's [Kernel Module](Falco-Kernel-Module)
 * [Compile the Source Code](How-to-Install-Falco-from-Source)
 
