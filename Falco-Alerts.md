@@ -7,7 +7,7 @@ Falco can send alerts to one or more channels:
 * Syslog
 * A spawned program
 
-The channels are configured via the falco configuration file `falco.yaml`. See the [Falco Configuration](Falco Configuration) page for more details. Here are details on each of those channels.
+The channels are configured via the falco configuration file `falco.yaml`. See the [Falco Configuration](Falco-Configuration) page for more details. Here are details on each of those channels.
 
 ## Standard Output
 
