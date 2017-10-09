@@ -114,7 +114,7 @@ Here's an example of appending to lists:
 
 The rule `my_programs_opened_file` would trigger whenever any of `ls`, `cat`, `pwd`, or `cp` opened a file.
 
-### Appending to Macros
+#### Appending to Macros
 Here's an example of appending to macros:
 
 **/etc/falco/falco_rules.yaml**
@@ -138,7 +138,7 @@ Here's an example of appending to macros:
 
 The rule `program_accesses_file` would trigger when `ls`/`cat` either used `open`/`openat` on a file.
 
-### Appending to Rules
+#### Appending to Rules
 Here's an example of appending to rules:
 
 **/etc/falco/falco_rules.yaml**
