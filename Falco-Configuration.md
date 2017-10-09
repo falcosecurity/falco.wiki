@@ -64,6 +64,7 @@ a list containing these sub-keys:
 a list containing these sub-keys:
 
 * `enabled: [true|false]`: if true, falco alerts will be sent to the specified file
+* `keep_alive: [true|false]`: If false (default), will reopen file for every alert. If true, will open the file once and keep it open for all alerts. Might be necessary to also specify `--unbuffered` on falco command line.
 * `filename: <path>`: the location of the file to which alerts will be sent
 
 
@@ -78,6 +79,7 @@ a list containing these sub-keys:
 a list containing these sub-keys:
 
 * `enabled: [true|false]`: if true, falco alerts will be sent to a program
+* `keep_alive: [true|false]`: If false (default), run program for each alert. If true, will spawn program once and keep it open for all alerts. Might be necessary to also specify `--unbuffered` on falco command line.
 * `program: <program>`: the program to run for each alert. This is started via a shell, so you can specify a command pipeline to allow for additional formatting.
 
 
