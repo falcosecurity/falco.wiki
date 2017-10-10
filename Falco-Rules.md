@@ -133,7 +133,7 @@ Here's an example of appending to macros:
 ```yaml
 - macro: access_file
   append: true
-  items: or evt.type=openat
+  condition: or evt.type=openat
 ```
 
 The rule `program_accesses_file` would trigger when `ls`/`cat` either used `open`/`openat` on a file.
@@ -154,7 +154,7 @@ Here's an example of appending to rules:
 ```yaml
 - rule: program_accesses_file
   append: true
-  items: and not user.name=root
+  condition: and not user.name=root
 ```
 The rule `program_accesses_file` would trigger when `ls`/`cat` either used `open` on a file, but not if the user was root.
 
