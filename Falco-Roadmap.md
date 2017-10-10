@@ -7,13 +7,11 @@ Here's a sketch of the features we're planning on adding to Falco in the next se
 * Bring back rulesets devoted to specific applications like apache, cassandra, etc. We originally commented these out as enabling them all slowed down falco too much, but we probably have more headroom now that rules are initially filtered by event type. Also if we add rule triggers they will only be enabled when the process is running. [[#183](https://github.com/draios/falco/issues/183)]
 * Add rules that highlight k8s/mesos support. [[#184](https://github.com/draios/falco/issues/184)] [[#185](https://github.com/draios/falco/issues/185)]
 * Add rules that implement as much of the CIS Docker benchmark as possible in falco. [[#186](https://github.com/draios/falco/issues/186)]
-* Break rule sets into separate pieces and add ability to enable subsets of them individually (A rules.d directory would make this much easier). [[#60](https://github.com/draios/falco/issues/60)]
 
 ## Rule Mechanics Improvements
 
 * YAML structure/handling improvements [[#146](https://github.com/draios/falco/issues/146)] [[#61](https://github.com/draios/falco/issues/61)]
 * Rule triggers--load/unload sets of rules based on other rules firing. This allows gateways based on processes starting/stopping. [[#149](https://github.com/draios/falco/issues/149)]
-* Add a rules.d directory where people can drop in rule files (like the ones devoted to specific applications described above). [[#187](https://github.com/draios/falco/issues/187)]
 
 ## Integrating Falco into other systems
 * In the repository add puppet/ansible/k8s daemonset/mesos application configs that show how to deploy falco in those environments. [[#128](https://github.com/draios/falco/issues/128)] [[#115](https://github.com/draios/falco/issues/115)]
@@ -25,10 +23,8 @@ Here's a sketch of the features we're planning on adding to Falco in the next se
 ## Misc
 * Add the ability to test the falco ruleset and exit [[#194](https://github.com/draios/falco/issues/194)]
 
-# 0.7.0 Planned Features
+# 0.9.0 Planned Features
 
-* Add a rules.d directory where people can drop in rule files.
 * Add rules that highlight k8s/mesos support.
 * Add rules that implement as much of the CIS Docker benchmark as possible in falco.
-* Break existing ruleset into separate pieces and add ability to enable subsets of them individually (A rules.d directory would make this much easier).
 * In the repository add puppet/ansible/k8s daemonset/mesos application configs that make it easy to deploy falco.
