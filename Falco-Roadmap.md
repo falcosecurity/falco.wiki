@@ -10,7 +10,7 @@ Here's a sketch of the features we're planning on adding to Falco in the next se
 
 ## Rule Mechanics Improvements
 
-* YAML structure/handling improvements [[#146](https://github.com/draios/falco/issues/146)] [[#61](https://github.com/draios/falco/issues/61)]
+* YAML structure/handling improvements [[#146](https://github.com/draios/falco/issues/146)]
 * Rule triggers--load/unload sets of rules based on other rules firing. This allows gateways based on processes starting/stopping. [[#149](https://github.com/draios/falco/issues/149)]
 
 ## Integrating Falco into other systems
