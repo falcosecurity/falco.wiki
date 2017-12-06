@@ -78,7 +78,7 @@ json_output: true
 …
 program_output:
   enabled: true
-  program: "jq '{text: .output}' | curl -d @- -X POST https://hooks.slack.com/services/XXX”
+  program: "jq '{text: .output}' | curl -d @- -X POST https://hooks.slack.com/services/XXX"
 ```
 
 ### Program Output: Sending Alerts to Network Channel
