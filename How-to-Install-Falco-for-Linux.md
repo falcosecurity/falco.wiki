@@ -61,4 +61,4 @@ To uninstall, just do `apt-get remove falco`.
 
 ### Puppet
 
-A puppet module for falco, `sysdig-falco`, is available on [Puppet Forge](https://forge.puppet.com/sysdig/falco/readme)
+A puppet module for falco, `sysdig-falco`, is available on [Puppet Forge](https://forge.puppet.com/sysdig/falco/readme).
