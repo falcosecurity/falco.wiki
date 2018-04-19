@@ -19,7 +19,8 @@ A Rule is a node containing the following keys:
 * _desc_: a longer description of what the rule detects
 * _output_ and _priority_: The output format specifies the message that should be output if a matching event occurs, and follows the Sysdig [output format syntax](http://www.sysdig.org/wiki/sysdig-user-guide/#output-formatting). The priority is a case-insensitive representation of severity and should be one of "emergency", "alert", "critical", "error", "warning", "notice", "informational", or "debug".
 * (optional) _enabled_: can be either `true` or `false`. If `enabled=false`, a rule will not be loaded nor will it be matched against any events. The default for `enabled` is `true`.
-* (optional) _tags_: a list of tags applied to the rule. More on this below. 
+* (optional) _tags_: a list of tags applied to the rule. More on this below.
+* (optional) _warn_evttypes_:  can be either `true` or `false`. If `warn_evttypes=false`, falco will suppress warnings related to a rule not having an event type (See https://github.com/draios/falco/wiki/Falco-Rules#rule-condition-best-practices). The default for `warn_evttypes` is `true`.
 
 ## Conditions
 
