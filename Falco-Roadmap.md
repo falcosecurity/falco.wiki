@@ -10,21 +10,14 @@ Here's a sketch of the features we're planning on adding to Falco in the next se
 
 ## Rule Mechanics Improvements
 
-* YAML structure/handling improvements [[#146](https://github.com/draios/falco/issues/146)]
 * Rule triggers--load/unload sets of rules based on other rules firing. This allows gateways based on processes starting/stopping. [[#149](https://github.com/draios/falco/issues/149)]
-
-## Integrating Falco into other systems
-* In the repository add puppet/ansible/k8s daemonset/mesos application configs that show how to deploy falco in those environments. [[#128](https://github.com/draios/falco/issues/128)] [[#115](https://github.com/draios/falco/issues/115)]
 
 ## New measurement capabilities
 * Have the trigger for a rule be meta-information like resource usage instead of a specific action. [[#167](https://github.com/draios/falco/issues/167)]
 * Flight data recorder--when a rule triggers, save the last N events to a trace file. [[#81](https://github.com/draios/falco/issues/81)]
 
-## Misc
-* Add the ability to test the falco ruleset and exit [[#194](https://github.com/draios/falco/issues/194)]
-
-# 0.9.0 Planned Features
+# 0.11.0 Planned Features
 
 * Add rules that highlight k8s/mesos support.
+* Add rulesets that provide support for specific applications packaged as containers.
 * Add rules that implement as much of the CIS Docker benchmark as possible in falco.
-* In the repository add puppet/ansible/k8s daemonset/mesos application configs that make it easy to deploy falco.
