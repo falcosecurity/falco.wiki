@@ -16,6 +16,7 @@ On this wiki, you can find information about sysdig falco. If this is your first
     * [Generating Sample Events](Generating-Sample-Events): How to get a stream of sample events to show that falco is working.
 * [Falco Default and Local Rules Files](Falco-Default-and-Local-Rules-Files): Describing the breakdown between default and local rules.
 * [Falco Rules](Falco-Rules): Describing the falco rule format
+* [Falco Rules - Default Macros](Falco-Rules-Default-Macros): Describing Macros falco ships with that provide useful shortcuts for rule development.
 * [Falco Configuration](Falco-Configuration): How to configure falco
 * [Falco Alerts](Falco-Alerts): Describing the alert channels
 * [Falco Formatting for Containers and Orchestration](Falco-Formatting-for-Containers-and-Orchestration): Describing output formatting and how it relates to containers/orchestration.
