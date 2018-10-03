@@ -57,7 +57,9 @@ Syslog messages are sent with a facility of LOG_USER. The rule's priority is use
 
 ## Program Output
 
-When configured to send alerts to a program, for each alert the program is started and written to its standard input. For example, given a `falco.yaml` configuration of:
+When configured to send alerts to a program, for each alert the program is started and written to its standard input. You can only configure a single program output (e.g. route alerts to a single program) at a time.
+
+For example, given a `falco.yaml` configuration of:
 
 ```yaml
 program_output:
