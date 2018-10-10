@@ -1,6 +1,6 @@
-# Welcome to the **falco** wiki!
+# Welcome to the **Falco** wiki!
 
-On this wiki, you can find information about sysdig falco. If this is your first time hearing about falco, we recommend you [start with the website](http://www.sysdig.org/falco).
+On this wiki, you can find information about Falco. If this is your first time hearing about Falco, we recommend you [start with the website](https://falco.org).
 
 #### Overview
 * [About Falco](About-Falco) - What falco is and what it can do.
@@ -28,15 +28,11 @@ On this wiki, you can find information about sysdig falco. If this is your first
     * [SELinux, Seccomp, Falco, and You: A Technical Discussion](https://sysdig.com/blog/selinux-seccomp-falco-technical-discussion/)
 
 #### Releases
-* [List of falco releases](https://github.com/draios/falco/releases)
+* [List of falco releases](https://github.com/falcosecurity/falco/releases)
 
 #### Coding Conventions
-* [Sysdig User Level Coding Conventions](https://github.com/draios/sysdig/blob/master/coding_conventions.md): Falco uses the same coding conventions as sysdig.
+* [Sysdig User Level Coding Conventions](https://github.com/draios/sysdig/blob/master/coding_conventions.md): Falco uses the same coding conventions as the sysdig OSS project.
 
 **Support / Join the Community**
-
-* Follow us on [Twitter](https://twitter.com/sysdig) for general falco and sysdig news.
-* This is our [blog](https://sysdig.com/blog/), where you can find the latest [falco](https://sysdig.com/blog/tag/falco/) posts.
 * Join our [Public Slack](https://slack.sysdig.com) channel #falco for falco announcements and discussions.
 
-Like what sysdig is doing? [We are hiring](http://sysdig.com/jobs/).
