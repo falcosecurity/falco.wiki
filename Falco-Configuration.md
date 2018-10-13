@@ -88,5 +88,10 @@ a list containing these sub-keys:
 * `keep_alive: [true|false]`: If false (default), run program for each alert. If true, will spawn program once and keep it open for all alerts. Might be necessary to also specify `--unbuffered` on falco command line.
 * `program: <program>`: the program to run for each alert. This is started via a shell, so you can specify a command pipeline to allow for additional formatting.
 
+#### `webserver`
 
+a list containing these sub-keys:
+* `enabled`: [true|false]`: if true, falco will start an embedded webserver to accept k8s audit events
+* `listen_port`: The port on which to listen for k8s audit events. Default 8765.
+* `k8s_audit_endpoint`: The uri on which to listen for k8s audit events. Default `/k8s_audit`.
 
