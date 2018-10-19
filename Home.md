@@ -21,6 +21,7 @@ On this wiki, you can find information about Falco. If this is your first time h
 * [Falco Alerts](Falco-Alerts): Describing the alert channels
 * [Falco Formatting for Containers and Orchestration](Falco-Formatting-for-Containers-and-Orchestration): Describing output formatting and how it relates to containers/orchestration.
 * [Falco Examples](Falco-Examples): Examples of what falco can detect
+* [K8s Audit Event Support](K8s-Audit-Event-Support): How to Process K8s Audit Events with Falco.
 * Helpful blog posts
     * [Introducing Falco](https://sysdig.com/blog/sysdig-falco/)
     * [Friends don't let friends curl | bash](https://sysdig.com/blog/friends-dont-let-friends-curl-bash/)
