@@ -39,6 +39,15 @@ ka.target.resource
                 The target object resource
 ka.target.subresource
                 The target object subresource
+ka.req.binding.subjects
+                When the request object refers to a cluster role binding, the s
+                ubject (e.g. account/users) being linked by the binding
+ka.req.binding.subject.has_name
+                When the request object refers to a cluster role binding, retur
+                n true if a subject with the provided name exists
+ka.req.binding.role
+                When the request object refers to a cluster role binding, the r
+                ole being linked by the binding
 ka.req.configmap.name
                 If the request object refers to a configmap, the configmap name
 ka.req.configmap.obj
@@ -51,10 +60,36 @@ ka.req.container.image
 ka.req.container.image.repository
                 The same as req.container.image, but only the repository part (
                 e.g. sysdig/falco)
+ka.req.container.host_network
+                When the request object refers to a container, the value of the
+                 hostNetwork flag.
 ka.req.container.privileged
                 When the request object refers to a container, whether or not a
                 ny container is run privileged. With an index, return whether o
                 r not the ith container is run privileged.
+ka.req.role.rules
+                When the request object refers to a role/cluster role, the rule
+                s associated with the role
+ka.req.role.rules.apiGroups
+                When the request object refers to a role/cluster role, the api
+                groups associated with the role's rules. With an index, return
+                only the api groups from the ith rule. Without an index, return
+                 all api groups concatenated
+ka.req.role.rules.nonResourceURLs
+                When the request object refers to a role/cluster role, the non
+                resource urls associated with the role's rules. With an index,
+                return only the non resource urls from the ith rule. Without an
+                 index, return all non resource urls concatenated
+ka.req.role.rules.verbs
+                When the request object refers to a role/cluster role, the verb
+                s associated with the role's rules. With an index, return only
+                the verbs from the ith rule. Without an index, return all verbs
+                 concatenated
+ka.req.role.rules.resources
+                When the request object refers to a role/cluster role, the reso
+                urces associated with the role's rules. With an index, return o
+                nly the resources from the ith rule. Without an index, return a
+                ll resources concatenated
 ka.req.service.type
                 When the request object refers to a service, the service type
 ka.req.service.ports
