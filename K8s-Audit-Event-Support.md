@@ -168,7 +168,15 @@ Assuming that k8s audit logging is enabled, creating the configmap results in th
 }
 ```
 
-When the rule Configmap contains private credentials, it first uses the `kevt` field to check that the object's `stage` property is in the list `k8s_audit_stages`. It then uses `configmap` to check the value of the property `objectRef->resource` and see if it equals "configmap". `modify` checks that the value of `verb` is one of `create`,`update`,`patch`. `contains-private-credentials` looks at the configmap contents at `requestObject->data` to see if they contain any of the sensitive strings named in the `contains_private_credentials` macro. If they do, a falco event is generated and the output string is used to print essential information about the audit event, including:
+When the rule Configmap contains private credentials, it first uses the `kevt` field to check that the object's `stage` property is in the list `k8s_audit_stages`. It then uses `configmap` to check the value of the property `objectRef->resource` and see if it equals "configmap". `modify` checks that the value of `verb` is one of `create`,`update`,`patch`. `contains-private-credentials` looks at the configmap contents at `requestObject->data` to see if they contain any of the sensitive strings named in the `contains_private_credentials` macro. 
+
+If they do, a falco event is generated:
+
+```
+17:18:28.428398080: Warning K8s configmap with private credential (user=minikube-user verb=create name=my-config configmap=my-config config={"access.properties":"aws_access_key_id = MY-ID\naws_secret_access_key = MY-KEY\n","ui.properties":"color.good=purple\ncolor.bad=yellow\nallow.textmode=true\n"})
+```
+
+The output string is used to print essential information about the audit event, including:
 
 * the user `%ka.user.name`, verb `%ka.verb`, and configmap name `%ka.req.configmap.name`
 * the full configmap contents `%ka.req.configmap.obj`
