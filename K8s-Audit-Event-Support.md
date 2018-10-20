@@ -28,6 +28,151 @@ If you wish to select a property value of the k8s audit event/json object that i
 
 Rules devoted to k8s audit events are in [k8s_audit_rules.yaml](https://github.com/falcosecurity/falco/blob/k8s-audit-evts/rules/k8s_audit_rules.yaml). When installed as a daemon, falco installs this rules file to `/etc/falco/`, so they are available for use.
 
+## Example
+
+Here's an example. One of the rules in `k8s_audit_rules.yaml` is the following:
+
+```
+- list: k8s_audit_stages
+  items: ["ResponseComplete"]
+
+# This macro selects the set of Audit Events used by the below rules.
+- macro: kevt
+  condition: (jevt.value[/stage] in (k8s_audit_stages))
+
+- macro: create
+  condition: ka.verb=create
+
+- macro: configmap
+  condition: ka.target.resource=configmaps
+
+- macro: contains_private_credentials
+  condition: >
+    (ka.req.configmap.obj contains "aws_access_key_id" or
+     ka.req.configmap.obj contains "aws-access-key-id" or
+     ka.req.configmap.obj contains "aws_s3_access_key_id" or
+     ka.req.configmap.obj contains "aws-s3-access-key-id" or
+     ka.req.configmap.obj contains "password" or
+     ka.req.configmap.obj contains "passphrase")
+
+- rule: Configmap contains private credentials
+  desc: >
+     Detect configmap operations with map containing a private credential (aws key, password, etc.)
+  condition: kevt and configmap and modify and contains_private_credentials
+  output: K8s configmap with private credential (user=%ka.user.name verb=%ka.verb name=%ka.req.configmap.name configmap=%ka.req.configmap.name config=%ka.req.configmap.obj)
+  priority: WARNING
+  source: k8s_audit
+  tags: [k8s]
+```
+
+The rule `Configmap contains private credentials` checks for a configmap being created where the contents of the configmap contain possibly sensitive items like aws keys or passwords.
+
+Assuming that K8s Audit Logging is configured, we can create a configmap containing the following:
+
+```
+apiVersion: v1
+data:
+  ui.properties: |
+    color.good=purple
+    color.bad=yellow
+    allow.textmode=true
+  access.properties: |
+    aws_access_key_id = MY-ID
+    aws_secret_access_key = MY-KEY
+kind: ConfigMap
+metadata:
+  creationTimestamp: 2016-02-18T18:52:05Z
+  name: my-config
+  namespace: default
+  resourceVersion: "516"
+  selfLink: /api/v1/namespaces/default/configmaps/my-config
+  uid: b4952dc3-d670-11e5-8cd0-68f728db1985
+```
+
+Note that the configmap contains aws credentials.
+
+Assuming that k8s audit logging is enabled, creating the configmap results in the following json object in the audit log (edited a bit to remove extraneous fields):
+
+```
+{
+    "kind": "Event",
+    "apiVersion": "audit.k8s.io/v1beta1",
+    "metadata": {
+        "creationTimestamp": "2018-10-20T00:18:28Z"
+    },
+    "level": "RequestResponse",
+    "timestamp": "2018-10-20T00:18:28Z",
+    "auditID": "33fa264e-1124-4252-af9e-2ce6e45fe07d",
+    "stage": "ResponseComplete",
+    "requestURI": "/api/v1/namespaces/default/configmaps",
+    "verb": "create",
+    "user": {
+        "username": "minikube-user",
+        "groups": [
+            "system:masters",
+            "system:authenticated"
+        ]
+    },
+    "sourceIPs": [
+        "192.168.99.1"
+    ],
+    "objectRef": {
+        "resource": "configmaps",
+        "namespace": "default",
+        "name": "my-config",
+        "uid": "b4952dc3-d670-11e5-8cd0-68f728db1985",
+        "apiVersion": "v1"
+    },
+    "responseStatus": {
+        "metadata": {
+        },
+        "code": 201
+    },
+    "requestObject": {
+        "kind": "ConfigMap",
+        "apiVersion": "v1",
+        "metadata": {
+            "name": "my-config",
+            "namespace": "default",
+            "selfLink": "/api/v1/namespaces/default/configmaps/my-config",
+            "uid": "b4952dc3-d670-11e5-8cd0-68f728db1985",
+            "creationTimestamp": "2016-02-18T18:52:05Z"
+        },
+        "data": {
+            "access.properties": "aws_access_key_id = MY-ID\naws_secret_access_key = MY-KEY\n",
+            "ui.properties": "color.good=purple\ncolor.bad=yellow\nallow.textmode=true\n"
+        }
+    },
+    "responseObject": {
+        "kind": "ConfigMap",
+        "apiVersion": "v1",
+        "metadata": {
+            "name": "my-config",
+            "namespace": "default",
+            "selfLink": "/api/v1/namespaces/default/configmaps/my-config",
+            "uid": "ab04e510-d3fd-11e8-8645-080027728ac4",
+"resourceVersion": "45437",
+            "creationTimestamp": "2018-10-20T00:18:28Z"
+        },
+        "data": {
+            "access.properties": "aws_access_key_id = MY-ID\naws_secret_access_key = MY-KEY\n",
+            "ui.properties": "color.good=purple\ncolor.bad=yellow\nallow.textmode=true\n"
+        }
+    },
+    "requestReceivedTimestamp": "2018-10-20T00:18:28.420807Z",
+    "stageTimestamp": "2018-10-20T00:18:28.428398Z",
+    "annotations": {
+        "authorization.k8s.io/decision": "allow",
+        "authorization.k8s.io/reason": ""
+    }
+}
+```
+
+When the rule Configmap contains private credentials, it first uses the `kevt` field to check that the object's `stage` property is in the list `k8s_audit_stages`. It then uses `configmap` to check the value of the property `objectRef->resource` and see if it equals "configmap". `modify` checks that the value of `verb` is one of `create`,`update`,`patch`. `contains-private-credentials` looks at the configmap contents at `requestObject->data` to see if they contain any of the sensitive strings named in the `contains_private_credentials` macro. If they do, a falco event is generated and the output string is used to print essential information about the audit event, including:
+
+* the user `%ka.user.name`, verb `%ka.verb`, and configmap name `%ka.req.configmap.name`
+* the full configmap contents `%ka.req.configmap.obj`
+
 # Enabling K8s Audit Logs
 
 In order to enable k8s audit logs, you need to change the arguments to the `kube-apiserver` process to add `--audit-policy-file` and `--audit-webhook-config` arguments and provide files that implement an audit policy/webhook config. Exactly how to do this is somewhat out of the scope of falco's documentation, but we've provided some example files [here](https://github.com/falcosecurity/falco/blob/k8s-audit-evts/examples/k8s_audit_config/README.md) that show how we added audit logging to minikube.
