@@ -91,7 +91,7 @@ metadata:
 
 Note that the configmap contains aws credentials.
 
-Assuming that k8s audit logging is enabled, creating the configmap results in the following json object in the audit log (edited a bit to remove extraneous fields):
+Assuming that k8s audit logging is enabled, creating the configmap results in the following json object in the audit log:
 
 ```
 {
