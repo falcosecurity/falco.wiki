@@ -14,7 +14,7 @@ The overall architecture of Falco remains the same, with events being matched ag
 
 To receive k8s audit events, falco embeds a [civetweb](https://github.com/civetweb/civetweb) webserver that listens on a configurable port and accepts POST requests on a configurable endpoint. Details on configuring the embedded webserver are on the [config page](Falco-Configuration). The posted json object comprises the event.
 
-A given rule is tied to either system call events or k8s audit events, via the `source` attribute. If not specified, the source defaults to `sinsp`. Rules with source `sinsp` are matched against system call events. Rules with source `k8s_audit` are matched against k8s audit events.
+A given rule is tied to either system call events or k8s audit events, via the `source` attribute. If not specified, the source defaults to `syscall`. Rules with source `syscall` are matched against system call events. Rules with source `k8s_audit` are matched against k8s audit events.
 
 ## Conditions and Fields
 
