@@ -6,6 +6,10 @@ Falco is intended to be run as a service. But for experimentation and designing/
 
 `service falco start` will start the falco service. The default configuration logs events to syslog.
 
+## Reloading Configuration
+
+As of Falco >= 0.13.0, on SIGHUP falco will entirely restart its main loop, closing the device for the kernel module and re-reading all config, etc. from scratch. This can be useful if you want to change the set of rules files, config, etc. on the fly without having to restart falco.
+
 ## Running falco in a container
 
 `docker run -i -t --name falco --privileged -v /var/run/docker.sock:/host/var/run/docker.sock -v /dev:/host/dev -v /proc:/host/proc:ro -v /boot:/host/boot:ro -v /lib/modules:/host/lib/modules:ro -v /usr:/host/usr:ro falcosecurity/falco`
