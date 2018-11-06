@@ -46,7 +46,7 @@ falco-probe-loader
 
 ## Container install (K8s)
 
-If you'd like to run falco as a K8s DaemonSet, we have instructions and a sample yaml files [here](https://github.com/draios/falco/tree/dev/examples/k8s-using-daemonset).
+If you'd like to run falco as a K8s DaemonSet, we have instructions and a sample yaml files [here](https://github.com/draios/falco/tree/dev/integrations/k8s-using-daemonset).
 
 ## Additional Notes on Running Falco in Containers/K8s
 
