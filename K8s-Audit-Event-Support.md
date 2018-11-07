@@ -173,7 +173,7 @@ When the rule Configmap contains private credentials, it first uses the `kevt` f
 If they do, a falco event is generated:
 
 ```
-17:18:28.428398080: Warning K8s configmap with private credential (user=minikube-user verb=create name=my-config configmap=my-config config={"access.properties":"aws_access_key_id = MY-ID\naws_secret_access_key = MY-KEY\n","ui.properties":"color.good=purple\ncolor.bad=yellow\nallow.textmode=true\n"})
+17:18:28.428398080: Warning K8s configmap with private credential (user=minikube-user verb=create configmap=my-config config={"access.properties":"aws_access_key_id = MY-ID\naws_secret_access_key = MY-KEY\n","ui.properties":"color.good=purple\ncolor.bad=yellow\nallow.textmode=true\n"})
 ```
 
 The output string is used to print essential information about the audit event, including:
