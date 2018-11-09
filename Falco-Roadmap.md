@@ -5,7 +5,6 @@ Here's a sketch of the features we're planning on adding to Falco in the next se
 ## Rule Improvements:
 
 * Bring back rulesets devoted to specific applications like apache, cassandra, etc. We originally commented these out as enabling them all slowed down falco too much, but we probably have more headroom now that rules are initially filtered by event type. Also if we add rule triggers they will only be enabled when the process is running. [[#183](https://github.com/draios/falco/issues/183)]
-* Add rules that highlight k8s/mesos support. [[#184](https://github.com/draios/falco/issues/184)] [[#185](https://github.com/draios/falco/issues/185)]
 * Add rules that implement as much of the CIS Docker benchmark as possible in falco. [[#186](https://github.com/draios/falco/issues/186)]
 
 ## Rule Mechanics Improvements
@@ -16,8 +15,7 @@ Here's a sketch of the features we're planning on adding to Falco in the next se
 * Have the trigger for a rule be meta-information like resource usage instead of a specific action. [[#167](https://github.com/draios/falco/issues/167)]
 * Flight data recorder--when a rule triggers, save the last N events to a trace file. [[#81](https://github.com/draios/falco/issues/81)]
 
-# 0.11.0 Planned Features
+# 0.14.0 Planned Features
 
-* Add rules that highlight k8s/mesos support.
 * Add rulesets that provide support for specific applications packaged as containers.
 * Add rules that implement as much of the CIS Docker benchmark as possible in falco.
