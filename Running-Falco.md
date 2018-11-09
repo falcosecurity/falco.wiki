@@ -27,12 +27,15 @@ Usage: falco [options]
 
 Options:
  -h, --help                    Print this page
- -c                            Configuration file (default /mnt/sf_mstemm/work/src/falco/falco.yaml, /etc/falco.yaml)
+ -c                            Configuration file (default /mnt/sf_mstemm/work/src/falco/falco.yaml, /etc/falco/falco.yaml)
  -A                            Monitor all events, including those with EF_DROP_FALCO flag.
+ -b, --print-base64            Print data buffers in base64. This is useful for encoding
+                               binary data that needs to be used over media designed to
  -d, --daemon                  Run as a daemon
  -D <pattern>                  Disable any rules matching the regex <pattern>. Can be specified multiple times.
                                Can not be specified with -t.
- -e <events_file>              Read the events from <events_file> (in .scap format) instead of tapping into live.
+ -e <events_file>              Read the events from <events_file> (in .scap format for sinsp events, or jsonl for
+                               k8s audit events) instead of tapping into live.
  -k <url>, --k8s-api=<url>
                                Enable Kubernetes support by connecting to the API server
                                specified as argument. E.g. "http://admin:password@127.0.0.1:8080".
@@ -51,6 +54,8 @@ Options:
                                ':' or '#' characters in the file name.
  -L                            Show the name and description of all rules and exit.
  -l <rule>                     Show the name and description of the rule with name <rule> and exit.
+ --list [<source>]             List all defined fields. If <source> is provided, only list those fields for
+                               the source <source>. Current values for <source> are "syscall", "k8s_audit"
  -m <url[,marathon_url]>, --mesos-api=<url[,marathon_url]>
                                Enable Mesos support by connecting to the API server
                                specified as argument. E.g. "http://admin:password@127.0.0.1:5050".
@@ -69,10 +74,15 @@ Options:
                                of %container.info in rule output fields
                                See the examples section below for more info.
  -P, --pidfile <pid_file>      When run as a daemon, write pid to specified file
- -r <rules_file>               Rules file (defaults to value set in configuration file, or /etc/falco_rules.yaml).
-                               Can be specified multiple times to read from multiple files.
+ -r <rules_file>               Rules file/directory (defaults to value set in configuration file,
+                               or /etc/falco_rules.yaml). Can be specified multiple times to read
+                               from multiple files/directories.
  -s <stats_file>               If specified, write statistics related to falco's reading/processing of events
                                to this file. (Only useful in live mode).
+ -S <len>, --snaplen=<len>
+                                   Capture the first <len> bytes of each I/O buffer.
+                                   By default, the first 80 bytes are captured. Use this
+                                   option with caution, it can generate huge trace files.
  -T <tag>                      Disable any rules with a tag=<tag>. Can be specified multiple times.
                                Can not be specified with -t.
  -t <tag>                      Only run those rules with a tag=<tag>. Can be specified multiple times.
@@ -81,7 +91,8 @@ Options:
                                single line emitted by falco to be flushed, which generates higher CPU
                                usage but is useful when piping those outputs into another process
                                or into a script.
- -V,--validate <rules_file>    Read the contents of the specified rules file and exit
+ -V,--validate <rules_file>    Read the contents of the specified rules(s) file and exit
+                               Can be specified multiple times to validate multiple files.
  -v                            Verbose output.
  --version                     Print version number.
 ```
