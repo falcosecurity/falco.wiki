@@ -10,6 +10,22 @@ Macros are simply rule condition snippets that can be re-used inside rules and o
 
 Lists are (surprise!) lists of items that can be included in rules, macros, or other lists. Unlike rules/macros, they can not be parsed as sysdig filtering expressions.
 
+## Versioning
+
+From time to time, we make changes to the rules file format that are not backwards-compatible with older versions of falco. Similarly, the sysdig libraries incorporated into falco may define new filtercheck fields, operators, etc. We want to denote that a given set of rules depends on the fields/operators from those sysdig libraries.
+
+To address this, as of falco 0.14.0 we're introducing explicit versioning of both the falco engine and the falco rules file.
+
+### Falco Engine Versioning
+
+The falco executable and the falco_engine c++ object now support returning a version number. The initial version will be 2 (implying prior versions were 1). Any time we make an incompatible change to the rules file format or add new filtercheck fields/operators to falco, we will increment this version.
+
+### Falco Rules File Versioning
+
+The falco rules files included with falco will include a new top-level object `engine_version: N` that mandates the minimum engine version required to read this rules file. If not included, no version check is performed when reading the rules file.
+
+If a rules file has a engine_version greater than the falco engine version, the rules file will not be loaded and an error will be returned.
+
 ## Rules
 
 A Rule is a node containing the following keys:
