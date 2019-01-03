@@ -22,7 +22,7 @@ The falco executable and the falco_engine c++ object now support returning a ver
 
 ### Falco Rules File Versioning
 
-The falco rules files included with falco will include a new top-level object `engine_version: N` that mandates the minimum engine version required to read this rules file. If not included, no version check is performed when reading the rules file.
+The falco rules files included with falco will include a new top-level object `required_engine_version: N` that mandates the minimum engine version required to read this rules file. If not included, no version check is performed when reading the rules file.
 
 If a rules file has a engine_version greater than the falco engine version, the rules file will not be loaded and an error will be returned.
 
