@@ -95,6 +95,7 @@ Options:
                                Can be specified multiple times to validate multiple files.
  -v                            Verbose output.
  --version                     Print version number.
+
 ```
 
 
