@@ -8,6 +8,7 @@ On this wiki, you can find information about Falco. If this is your first time h
 #### Setup
 * [Install Falco (Linux)](How-to-Install-Falco-for-Linux)
 * [Install Falco (Containers)](How-to-Install-Falco-using-Containers-and-or-Orchestration)
+* [Install Falco (K8s/Minikube)](Install-Falco-(Minikube))
 * Details on Falco's [Kernel Module](Falco-Kernel-Module)
 * [Compile the Source Code](How-to-Install-Falco-from-Source)
 
