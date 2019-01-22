@@ -42,7 +42,7 @@ A Rule is a node containing the following keys:
 ## Conditions
 
 The key part of a rule is the _condition_ field. A condition is simply a boolean predicate on sysdig events.
-Conditions are expressed using the Sysdig [filter syntax](http://www.sysdig.org/wiki/sysdig-user-guide/#filtering). Any Sysdig filter is a valid falco condition (with the caveat of certain excluded system calls, discussed below). In addition, falco conditions can contain macro terms--this capability is not present in Sysdig syntax.
+Conditions are expressed using the Sysdig [filter syntax](https://github.com/draios/sysdig/wiki/Sysdig-User-Guide#user-content-filtering). Any Sysdig filter is a valid falco condition (with the caveat of certain excluded system calls, discussed below). In addition, falco conditions can contain macro terms--this capability is not present in Sysdig syntax.
 
 Here's an example of a condition that alerts whenever a bash shell is run inside a container:
 
