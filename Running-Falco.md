@@ -63,6 +63,7 @@ Options:
                                The API servers can also be specified via the environment variable
                                FALCO_MESOS_API.
  -M <num_seconds>              Stop collecting after <num_seconds> reached.
+ -N                            When used with --list, only print field names.
  -o, --option <key>=<val>      Set the value of option <key> to <val>. Overrides values in configuration file.
                                <key> can be a two-part <key>.<subkey>
  -p <output_format>, --print=<output_format>
@@ -83,6 +84,8 @@ Options:
                                    Capture the first <len> bytes of each I/O buffer.
                                    By default, the first 80 bytes are captured. Use this
                                    option with caution, it can generate huge trace files.
+ --support                     Print support information including version, rules files used, etc.
+                               and exit.
  -T <tag>                      Disable any rules with a tag=<tag>. Can be specified multiple times.
                                Can not be specified with -t.
  -t <tag>                      Only run those rules with a tag=<tag>. Can be specified multiple times.
@@ -95,7 +98,6 @@ Options:
                                Can be specified multiple times to validate multiple files.
  -v                            Verbose output.
  --version                     Print version number.
-
 ```
 
 
