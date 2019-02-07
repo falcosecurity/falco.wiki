@@ -1,4 +1,4 @@
-# Reporting Issues
+# Falco's `--support` command line option
 
 When reporting issues, it may be handy to run `falco --support` to collect version, config, and rules information via a single command. Here is some sample output, truncated for clarity:
 
