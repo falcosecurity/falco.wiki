@@ -6,6 +6,7 @@ Falco can send alerts to one or more channels:
 * A file
 * Syslog
 * A spawned program
+* (New in 0.14.1) A HTTP URL
 
 The channels are configured via the falco configuration file `falco.yaml`. See the [Falco Configuration](Falco-Configuration) page for more details. Here are details on each of those channels.
 
@@ -106,6 +107,18 @@ program_output:
 ```
 
 Note the use of `keep_alive: true` to keep the network connection persistent.
+
+### (New in 0.14.1) HTTP URL
+
+If you'd like to send events directly to a http url without invoking the program `curl`, you can use the http output. Here's some example configuration:
+
+```
+http_output:
+  enabled: true
+  url: http://some.url/you/post/to
+```
+
+Events will be POSTed to that url with a `Content-Type: application/json` header. **NOTE:** Currently, this is a blocking operation, meaning that all event processing will stall until the POST completes. We're going to make all of the output channels non-blocking in an upcoming release.
 
 ## JSON Output
 
