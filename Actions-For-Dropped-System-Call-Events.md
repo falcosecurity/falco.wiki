@@ -1,3 +1,8 @@
+# FALCO DOCUMENTATION HAS MOVED
+**The [new home](https://falco.org/docs) for Falco Documentation can be found on the [main Falco site](https://falco.org/docs).**
+
+**This page can be found at https://falco.org/docs/event-sources/dropped-events/**
+
 # Introduction
 
 A new feature in 0.15.0 allows Falco to take actions when it detects dropped system call events. When system call events are dropped, Falco may have problems building its internal view of the processes, files, containers, and orchestrator metadata in use, which in turn may affect rules that depend on that metadata. These actions make it easier to detect when dropped system calls are occurring.

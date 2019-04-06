@@ -1,3 +1,8 @@
+# FALCO DOCUMENTATION HAS MOVED
+**The [new home](https://falco.org/docs) for Falco Documentation can be found on the [main Falco site](https://falco.org/docs).**
+
+**This page can be found at https://falco.org/docs/rules/default-custom/**
+
 Starting with Falco 0.8.0, falco officially supports the notion of a _default_ rules file and a _local_ rules file. This has previously been supported by running falco with multiple `-r` arguments. In 0.8.0, we're formalizing this notion to make it easier to customize falco's behavior but still retain access to rule changes as a part of software upgrades. Of course, you can always customize the set of files you want to read by changing the `rules_file` option in `falco.yaml`.
 
 The default rules file is always read first, followed by the local rules file.

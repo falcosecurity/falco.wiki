@@ -1,3 +1,8 @@
+# FALCO DOCUMENTATION HAS MOVED
+**The [new home](https://falco.org/docs) for Falco Documentation can be found on the [main Falco site](https://falco.org/docs).**
+
+**This page can be found at https://falco.org/docs/rules/default-macros/**
+
 ## Falco Rules Default Macros
 
 The default Falco rule set defines a number of macros that makes it easier to start writing rules. These macros provide shortcuts for a number of common scenarios and can be used in any user defined rule sets. Falco also provide Macros that should be overridden by the user to provide settings that are specific to a user's environment. The provided Macros can also be [appended to](Falco Rules Default Macros) in a local rules file.

@@ -1,3 +1,8 @@
+# FALCO DOCUMENTATION HAS MOVED
+**The [new home](https://falco.org/docs) for Falco Documentation can be found on the [main Falco site](https://falco.org/docs).**
+
+**This page can be found at https://falco.org/docs/source/**
+
 # Building falco from source
 
 Building falco requires having `cmake` and `g++` installed.
